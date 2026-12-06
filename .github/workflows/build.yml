@@ -125,6 +125,15 @@ jobs:
                 "oauth_client": [],
                 "api_key": [ { "current_key": "AIzaSyA00000000000000000000000000000000" } ],
                 "services": { "analytics_enabled": false, "crashlytics_enabled": false }
+              },
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:000000000000:android:000000000001",
+                  "android_client_info": { "package_name": "$APP_PACKAGE.beta" }
+                },
+                "oauth_client": [],
+                "api_key": [ { "current_key": "AIzaSyA00000000000000000000000000000000" } ],
+                "services": { "analytics_enabled": false, "crashlytics_enabled": false }
               }
             ],
             "configuration_version": "1"
@@ -156,7 +165,7 @@ jobs:
         if: always()
         run: |
           mkdir -p out
-          find TMessagesProj_App/build/outputs -type f \( -name '*.apk' -o -name '*.aab' \) -exec ls -lh {} \;
+          find TMessagesProj_App/build/outputs -type f \( -name '*.apk' -o -name '*.aab' \) -exec ls -lh {} \; 2>/dev/null || true
           cp TMessagesProj_App/build/outputs/apk/afat/debug/*.apk out/navogram-debug.apk 2>/dev/null || true
           cp TMessagesProj_App/build/outputs/bundle/bundleAfatRelease/*.aab out/navogram-release.aab 2>/dev/null || true
           ls -lh out
