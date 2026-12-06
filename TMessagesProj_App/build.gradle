@@ -30,6 +30,14 @@ dependencies {
     implementation 'com.google.firebase:firebase-crashlytics-ndk'
 }
 
+// Navogram: CI builds against a stub google-services.json until a real Firebase project is connected. Nothing may
+// be uploaded to Firebase then — the mapping upload runs inside the bundle task graph, so failing would kill the
+// release build before the AAB is even packaged.
+def firebaseConfigIsReal = {
+    def f = file('google-services.json')
+    f.exists() && !f.text.contains('navogram-stub')
+}()
+
 android {
     compileSdkVersion 36
     buildToolsVersion '36.0.0'
@@ -113,7 +121,8 @@ android {
             ndk.debugSymbolLevel = 'FULL'
             firebaseCrashlytics {
                 // the R8 mapping goes up by default; native symbols only when asked (see the task hook below)
-                nativeSymbolUploadEnabled true
+                mappingFileUploadEnabled firebaseConfigIsReal
+                nativeSymbolUploadEnabled firebaseConfigIsReal
             }
         }
     }
@@ -207,11 +216,12 @@ android {
     }
 }
 
-// Novagram: the Crashlytics plugin uploads the R8 mapping by itself, but native symbols only through its
+// Navogram: the Crashlytics plugin uploads the R8 mapping by itself, but native symbols only through its
 // uploadCrashlyticsSymbolFile<Variant> task. Chain that task to every release APK/AAB build (Android Studio's
 // "Generate Signed Bundle / APK" included), so native crashes of a shipped build are always readable.
+// Skipped with the stub config: a failed finalizer would turn a good release build red.
 android.applicationVariants.all { variant ->
-    if (variant.buildType.name == 'release') {
+    if (variant.buildType.name == 'release' && firebaseConfigIsReal) {
         def v = variant.name.capitalize()
         tasks.matching { it.name == "assemble$v" || it.name == "bundle$v" }.configureEach {
             finalizedBy "uploadCrashlyticsSymbolFile$v"
