@@ -1,15 +1,18 @@
-# Novagram
+# Navogram
 
-Novagram is an unofficial Telegram client for Android, developed by **VipAds LLC** in Uzbekistan.
+Navogram is an unofficial Telegram client for Android. It is a downstream fork of
+[Novagram](https://github.com/Novagramorg/android) by **VipAds LLC**, which in turn is a fork of
+[Telegram for Android](https://github.com/DrKLO/Telegram). Navogram keeps that whole feature set and
+rebrands it under its own package, Telegram API credentials and launcher icon.
 
-It is a fork of [Telegram for Android](https://github.com/DrKLO/Telegram) that keeps the full messaging
-core intact and adds a layer of privacy, convenience and local-market features on top of it.
+- **Package** — `uz.navogram.app`
+- **Source** — [timurtagaevshorts-hash/navogram](https://github.com/timurtagaevshorts-hash/navogram)
+- **Upstream** — [novagram.org](https://novagram.org)
 
-- **Google Play** — [uz.codingtech.messengerapp](https://play.google.com/store/apps/details?id=uz.codingtech.messengerapp)
-- **RuStore** — [org.messenger_pro.messenger](https://apps.rustore.ru/app/org.messenger_pro.messenger)
-- **Website** — [novagram.org](https://novagram.org)
+Everything below up to "Building from source" describes what the Novagram layer adds; it all applies
+to Navogram unchanged.
 
-## What Novagram adds
+## What it adds
 
 Everything Telegram does, plus roughly 65 source files under `org.fenixuz` that implement:
 
@@ -52,16 +55,17 @@ Both are stored on the device only; nothing is uploaded anywhere.
 - Your own Firebase project, for push notifications and Remote Config
 - Your own release keystore
 
-You cannot build this with our credentials, and you should not try to: Telegram bans `api_id`s that are
-shared across clients, and a fork signed with someone else's key cannot update their app anyway.
+You cannot build this with the upstream credentials, and you should not try to: Telegram bans `api_id`s
+that are shared across clients, and a fork signed with someone else's key cannot update their app
+anyway.
 
 ### Setup
 
 **1. Clone**
 
 ```bash
-git clone https://github.com/Novagramorg/android.git
-cd android
+git clone https://github.com/timurtagaevshorts-hash/navogram.git
+cd navogram
 ```
 
 **2. Configure `local.properties`**
@@ -138,6 +142,21 @@ The RuStore module versions itself independently, from `RUSTORE_VERSION_CODE` / 
 in `local.properties` rather than from `APP_VERSION_CODE`. Leave them blank and it falls back to a
 built-in default.
 
+## CI
+
+`.github/workflows/build.yml` builds on `workflow_dispatch`. The four ABIs' native libraries
+(`TMessagesProj/jni/prebuild/lib/*`) are committed, so the job needs no ffmpeg/libvpx/BoringSSL
+prebuild stage — just the SDK/NDK toolchain.
+
+Because `gradle.properties`, `local.properties`, `google-services.json` and `*.keystore` are
+gitignored, the workflow writes them at build time from repository secrets:
+
+| Secret | Used for |
+|---|---|
+| `TELEGRAM_APP_ID`, `TELEGRAM_APP_HASH` | `BuildConfig` API credentials |
+| `RELEASE_KEYSTORE_B64`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`, `RELEASE_STORE_PASSWORD` | the debug **and** release signing configs (both point at `release.keystore`) |
+| `GOOGLE_SERVICES_JSON` | optional; without it a stub is generated so the google-services plugin is satisfied — crash reporting stays inert |
+
 ## Security
 
 `local.properties`, `gradle.properties`, `google-services.json`, `agconnect-services.json` and any
@@ -154,19 +173,18 @@ Android source. See [LICENSE](LICENSE).
 
 ## Privacy Policy
 
-See the [Privacy Policy](https://novagram.org/privacy) for details on how the app handles user data.
+> **TODO before release.** Navogram ships no privacy policy of its own yet. The upstream text lives at
+> [novagram.org/privacy](https://novagram.org/privacy), but it names VipAds LLC as the controller, so it
+> cannot be reused as-is.
 
 ## Disclaimer
 
-Novagram is an unofficial third-party client and is **not affiliated with, endorsed by, or sponsored
+Navogram is an unofficial third-party client and is **not affiliated with, endorsed by, or sponsored
 by** Telegram FZ-LLC or Telegram Messenger Inc. "Telegram" is a trademark of Telegram FZ-LLC.
 
 ## Credits
 
 - Based on [Telegram for Android](https://github.com/DrKLO/Telegram) by Telegram FZ-LLC and contributors
-- Maintained by **VipAds LLC**
-
-## Contact
-
-- **Email:** vipadsllc@gmail.com
-- **Developer:** VipAds LLC, Tashkent, Uzbekistan
+- Feature layer, branding artwork and the `org.fenixuz` modules come from
+  [Novagram](https://github.com/Novagramorg/android) by **VipAds LLC**, Tashkent, Uzbekistan
+- Navogram is maintained by its own fork
