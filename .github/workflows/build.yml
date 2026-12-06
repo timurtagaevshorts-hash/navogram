@@ -35,6 +35,9 @@ jobs:
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
                       /opt/hostedtoolcache/CodeQL "$AGENT_TOOLSDIRECTORY" || true
+          # setup-android writes into the runner's SDK root, so it has to exist and be ours.
+          sudo mkdir -p /usr/local/lib/android
+          sudo chown "$USER" /usr/local/lib/android
           df -h /
 
       - name: Checkout
