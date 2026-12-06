@@ -188,7 +188,8 @@ android {
     }
 
     defaultConfig {
-        minSdkVersion 23
+        // Navogram: Play rejects release bundles below API 24 ("automatic protection" requires it).
+        minSdkVersion 24
         targetSdkVersion 36
         versionName APP_VERSION_NAME
         ndkVersion "27.2.12479018"
