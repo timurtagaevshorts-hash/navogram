@@ -1249,7 +1249,7 @@ public class ProfileSearchCell extends BaseCell implements NotificationCenter.No
             if (hit || adBounce.isPressed())
                 return true;
         } else if (customAdNative || customAdLabel != null) {
-            // Novagram: our own ad pill ("ad by Novagram"). It behaves exactly like Telegram's native "Ad" pill:
+            // Novagram: our own ad pill ("ad by Navogram"). It behaves exactly like Telegram's native "Ad" pill:
             // pressable (bounce feedback), and a tap opens the ad's options menu, while a tap on the rest of the row
             // still opens the channel.
             final boolean hit = adBounds.contains(event.getX(), event.getY());

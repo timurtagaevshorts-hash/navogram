@@ -401,7 +401,7 @@ public class ApplicationLoader extends Application {
         try {
             org.fenixuz.diag.FreezeWatchdog.install(onCreateDiagReporter());
         } catch (Throwable e) {
-            android.util.Log.e("Novagram", "freeze watchdog", e);
+            android.util.Log.e("Navogram", "freeze watchdog", e);
         }
 
         // AndroidUtilities must be initialized before FileLog

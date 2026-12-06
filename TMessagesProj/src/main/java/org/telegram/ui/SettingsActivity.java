@@ -814,7 +814,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
 
         // Novagram: our own section sits directly under the accounts block — it is the app's headline
         // feature set, so it comes before Telegram's stock settings rather than below them.
-        items.add(UItem.asHeader("Novagram"));
+        items.add(UItem.asHeader("Navogram"));
         items.add(SettingCell.Factory.of(100, 0xFF7E57C2, 0xFF5E35B1, R.drawable.settings_folders, LanguageCode.INSTANCE.getMyTitles(236)));
         items.add(SettingCell.Factory.of(105, 0xFF2CBE8C, 0xFF17A06E, R.drawable.msg_bot, LanguageCode.INSTANCE.getMyTitles(344)));
         items.add(SettingCell.Factory.of(101, 0xFF1BA4ED, 0xFF1488E1, R.drawable.menu_profile_colors, LanguageCode.INSTANCE.getMyTitles(120)));
@@ -1139,7 +1139,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                     }
                     break;
             }
-            return String.format(Locale.US, "Novagram for Android v%s (%d)\n%s", pInfo.versionName, code, abi);
+            return String.format(Locale.US, "Navogram for Android v%s (%d)\n%s", pInfo.versionName, code, abi);
         } catch (Exception e) {
             FileLog.e(e);
         }

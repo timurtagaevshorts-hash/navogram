@@ -151,7 +151,7 @@ object AnalyticsRemote {
     // them once the live values arrive.
     //
     // Null means "never read successfully on this install". It must stay distinct from 0: the screen shows a
-    // dash for null. Showing 0 instead told users "Novagram has 0 users" whenever the first read had not
+    // dash for null. Showing 0 instead told users "Navogram has 0 users" whenever the first read had not
     // landed yet.
 
     /** Last shown install total, or null before the first successful Firebase read. */

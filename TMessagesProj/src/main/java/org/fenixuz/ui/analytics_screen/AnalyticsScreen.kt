@@ -251,7 +251,7 @@ class AnalyticsScreen : BaseFragment() {
     }
 }
 
-/** Shown until a number is known; a "0" there would read as "Novagram has no users". */
+/** Shown until a number is known; a "0" there would read as "Navogram has no users". */
 private const val NO_NUMBER = "—"
 
 private fun dp(value: Int): Int = AndroidUtilities.dp(value.toFloat())

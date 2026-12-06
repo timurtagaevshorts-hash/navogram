@@ -149,7 +149,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
     // that query even if the user hides Telegram's ad, so the row count never jumps under removeAd's math.
     private boolean telegramAdForQuery;
     // Label drawn in the ad pill on our sponsored row, so it is never mistaken for Telegram's own ad.
-    private static final String AD_LABEL = "ad by Novagram";
+    private static final String AD_LABEL = "ad by Navogram";
     public DialogsSearchAdapterDelegate delegate;
     private int needMessagesSearch;
     private boolean messagesSearchEndReached;

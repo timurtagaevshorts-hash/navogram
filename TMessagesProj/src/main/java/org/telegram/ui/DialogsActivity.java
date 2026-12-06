@@ -7083,7 +7083,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         if (StoryUtil.INSTANCE.consumeStoryVisibilityDirty()) {
             updateStoriesVisibility(true);
         }
-        // Secret way in: long-press the "Novagram" toolbar/title on the main dialogs screen.
+        // Secret way in: long-press the "Navogram" toolbar/title on the main dialogs screen.
         // Title taps are handled by the ActionBar itself (titleActionRunnable), so the long-press
         // listener belongs on the ActionBar, not the title view.
         if (folderId == 0 && !onlySelect && actionBar != null) {

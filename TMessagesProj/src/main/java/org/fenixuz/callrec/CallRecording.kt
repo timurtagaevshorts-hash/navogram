@@ -26,7 +26,7 @@ import org.telegram.ui.ActionBar.DarkAlertDialog
  *    incoming one ([isAvailable]); a running recording keeps its REC mark whatever else happens;
  *  - the very first recording asks for consent once ([CallRecordingSettings.wasWarned]); Cancel on an automatic start
  *    also turns automatic recording off;
- *  - NEVER SECRET: the moment a recording really starts, "🔴 I'm recording this call (Novagram)" goes to the chat with
+ *  - NEVER SECRET: the moment a recording really starts, "🔴 I'm recording this call (Navogram)" goes to the chat with
  *    the other person, once per call;
  *  - "Record every call automatically" starts once per call: an outgoing call when it rings, an incoming one when it is
  *    answered. A manual Stop is final for that call;
@@ -314,7 +314,7 @@ object CallRecording {
         }
     }
 
-    /** "🔴 I'm recording this call (Novagram)" to the chat with the other person, once per call. */
+    /** "🔴 I'm recording this call (Navogram)" to the chat with the other person, once per call. */
     private fun sendNoticeIfNeeded() {
         if (noticeSentForCall == callId || peerId == 0L) return
         noticeSentForCall = callId

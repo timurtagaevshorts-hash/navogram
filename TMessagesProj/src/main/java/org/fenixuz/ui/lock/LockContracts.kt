@@ -44,7 +44,7 @@ fun LockCredential.codeOnly(): LockCredential {
 }
 
 /**
- * A feature's own wording for the lock screens, instead of Telegram's app-lock texts ("Unlock to use Novagram",
+ * A feature's own wording for the lock screens, instead of Telegram's app-lock texts ("Unlock to use Navogram",
  * "you'll need to reinstall the app"…), which are wrong for a lock inside the app.
  */
 class LockTexts(

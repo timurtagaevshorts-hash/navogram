@@ -25,7 +25,7 @@ object ConfirmDialog {
             context, resourcesProvider
         )
         builder.setMessage(LanguageCode.getMyTitles(195))
-        builder.setTitle("Novagram")
+        builder.setTitle("Navogram")
         builder.setPositiveButton(
             LocaleController.getString("OK", R.string.OK)
         ) { dialogInterface: DialogInterface?, i: Int ->

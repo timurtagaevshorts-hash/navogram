@@ -315,7 +315,7 @@ object AdminFolders {
         // at or past that is worth knowing about on a big account.
         val tookMs = android.os.SystemClock.elapsedRealtime() - startedAt
         if (tookMs >= 16) {
-            FileLog.d("Novagram folders: classify took " + tookMs + " ms over " + dialogCount + " dialogs -- move it off the UI thread if this is common")
+            FileLog.d("Navogram folders: classify took " + tookMs + " ms over " + dialogCount + " dialogs -- move it off the UI thread if this is common")
         }
         return buckets
     }
@@ -401,7 +401,7 @@ object AdminFolders {
         val newIds = ArrayList<Int>()
         var filed = 0
 
-        FileLog.d("Novagram folders: create -- buckets " + buckets.entries.joinToString { it.key.name + "=" + it.value.size }
+        FileLog.d("Navogram folders: create -- buckets " + buckets.entries.joinToString { it.key.name + "=" + it.value.size }
                 + ", tracked " + createdIds(account) + ", existing folders " + existing + ", need " + needSlots + " new slot(s)")
         val queue = ArrayDeque(buckets.entries.map { it.key to it.value })
 
@@ -443,7 +443,7 @@ object AdminFolders {
                 .firstOrNull { it != null && !it.isDefault && it.name in known && it.id !in tracked && it.id !in taken }
 
             val creating = adopted == null
-            FileLog.d("Novagram folders: " + kind.name + " -> " + (if (creating) "CREATE new" else "ADOPT id=" + adopted!!.id + " name='" + adopted.name + "'")
+            FileLog.d("Navogram folders: " + kind.name + " -> " + (if (creating) "CREATE new" else "ADOPT id=" + adopted!!.id + " name='" + adopted.name + "'")
                     + " (known titles: " + known.joinToString("|") + ")")
             val filter = adopted ?: MessagesController.DialogFilter()
             if (creating) {
@@ -469,7 +469,7 @@ object AdminFolders {
             // ever were accepted it would empty a folder the user is relying on. Whatever produced an empty
             // list, sending it is never the right move -- leave the folder as it is.
             if (peers.isEmpty()) {
-                FileLog.d("Novagram folders: " + kind.name + " computed an EMPTY peer list -- skipping")
+                FileLog.d("Navogram folders: " + kind.name + " computed an EMPTY peer list -- skipping")
                 return step()
             }
             alignAuxLists(filter, peers)
@@ -564,7 +564,7 @@ object AdminFolders {
         }
         val skipped = creates.size - creatable.size
 
-        FileLog.d("Novagram folders: refresh -- update " + updates.map { it.name }
+        FileLog.d("Navogram folders: refresh -- update " + updates.map { it.name }
                 + ", delete " + deletes.map { it.first.name } + ", create " + creatable.map { it.name }
                 + (if (skipped > 0) ", SKIPPED " + skipped + " (no folder slots left)" else ""))
 
@@ -817,7 +817,7 @@ object AdminFolders {
             // ever were accepted it would empty a folder the user is relying on. Whatever produced an empty
             // list, sending it is never the right move -- leave the folder as it is.
             if (peers.isEmpty()) {
-                FileLog.d("Novagram folders: " + kind.name + " computed an EMPTY peer list -- skipping")
+                FileLog.d("Navogram folders: " + kind.name + " computed an EMPTY peer list -- skipping")
                 return step()
             }
             alignAuxLists(filter, peers)
@@ -856,7 +856,7 @@ object AdminFolders {
                     FolderIcons.setIconRes(id, 0)   // 0 is not in ICONS -> clears our override
                     onResult(true)
                 } else {
-                    FileLog.d("Novagram folders: delete of filter " + id + " failed: " + error.text)
+                    FileLog.d("Navogram folders: delete of filter " + id + " failed: " + error.text)
                     onResult(false)
                 }
             }
@@ -884,7 +884,7 @@ object AdminFolders {
         }
         val queue = ArrayDeque(ids)
         val failed = LinkedHashSet<Int>()
-        FileLog.d("Novagram folders: removing " + ids.size + " folder(s): " + ids)
+        FileLog.d("Navogram folders: removing " + ids.size + " folder(s): " + ids)
 
         fun step() {
             val id = queue.removeFirstOrNull()
@@ -895,7 +895,7 @@ object AdminFolders {
                 if (failed.isEmpty()) {
                     prefs().edit().remove(keyIds(account)).remove(keySnap(account)).remove(keyUid(account)).apply()
                 } else {
-                    FileLog.d("Novagram folders: remove kept " + failed.size + " id(s) the server refused: " + failed)
+                    FileLog.d("Navogram folders: remove kept " + failed.size + " id(s) the server refused: " + failed)
                     val keep = kindToFilter(account).filterValues { it in failed }
                     saveKindToFilter(account, keep)
                 }

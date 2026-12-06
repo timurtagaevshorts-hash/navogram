@@ -56,7 +56,7 @@ import java.io.FileInputStream
 object CallRecordingPlayerSheet {
 
     private const val MIME = "audio/mp4"
-    private const val PUBLIC_FOLDER = "Novagram Call Recordings"
+    private const val PUBLIC_FOLDER = "Navogram Call Recordings"
 
     fun show(fragment: BaseFragment, rec: CallRecordingStorage.Recording, onChanged: Runnable) {
         val context = fragment.context ?: return

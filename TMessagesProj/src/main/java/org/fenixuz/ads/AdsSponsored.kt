@@ -36,7 +36,7 @@ import java.util.Locale
 object AdsSponsored {
 
     // Drawn where Telegram's own sponsored message says "Ad", so ours is never mistaken for Telegram's.
-    const val AD_LABEL = "ad by Novagram"
+    const val AD_LABEL = "ad by Navogram"
 
     // The backend's rule (same as Telegram's): only public broadcast channels with 1000+ subscribers get an ad.
     private const val MIN_SUBSCRIBERS = 1000
@@ -270,13 +270,13 @@ object AdsSponsored {
         AdsRetrofitClient.eventsService.report(AdsReportRequest(served.userId, randomId, reason)).enqueue(object : Callback<Void> {
             override fun onResponse(call: Call<Void>, response: Response<Void>) {
                 val code = response.code()
-                FileLog.d("Novagram ads: report $reason -> HTTP $code")
+                FileLog.d("Navogram ads: report $reason -> HTTP $code")
                 // 429 / 5xx are temporary: one more try in half a minute (a token older than 1 h is refused anyway).
                 if (retry && (code == 429 || code >= 500)) retryLater(served, reason)
             }
 
             override fun onFailure(call: Call<Void>, t: Throwable) {
-                FileLog.d("Novagram ads: report failed: ${t.javaClass.simpleName}")
+                FileLog.d("Navogram ads: report failed: ${t.javaClass.simpleName}")
                 if (retry) retryLater(served, reason)
             }
         })

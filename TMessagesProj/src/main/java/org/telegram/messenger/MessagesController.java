@@ -20667,7 +20667,7 @@ public class MessagesController extends BaseController implements NotificationCe
                             // screen doesn't name the account it came to). Its messages and group call invites stay silent.
                             if (!NotificationsController.isAccountNotificationsEnabled(currentAccount)) {
                                 if (BuildVars.LOGS_ENABLED) {
-                                    FileLog.d("Novagram: ignoring incoming call for account " + currentAccount + " — notifications are off for it");
+                                    FileLog.d("Navogram: ignoring incoming call for account " + currentAccount + " — notifications are off for it");
                                 }
                                 continue;
                             }

@@ -1495,7 +1495,7 @@ public class LocaleController {
 
     public static String getString(@StringRes int res) {
         if (res == R.string.AppName){
-            return "Novagram";
+            return "Navogram";
         }
         return getString(null, res);
     }

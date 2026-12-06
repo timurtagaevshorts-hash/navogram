@@ -106,7 +106,7 @@ object AdsServe {
                     val served = if (ad != null) AdsServed(ad, userId, System.currentTimeMillis(), body?.startDelay, body?.betweenDelay) else null
                     val ttl = (body?.ttlSeconds ?: DEFAULT_TTL_SECONDS).coerceIn(10, 3600)
                     cache[key] = Entry(served, at + ttl * 1000L)
-                    FileLog.d("Novagram ads: serve $placement -> ${if (served != null) "@" + served.ad.promoted?.username else "no ad"}, ttl $ttl")
+                    FileLog.d("Navogram ads: serve $placement -> ${if (served != null) "@" + served.ad.promoted?.username else "no ad"}, ttl $ttl")
                     cb(served)
                     return
                 }
@@ -119,13 +119,13 @@ object AdsServe {
                     // 503 / 5xx: treat as empty, ask again after at least a minute.
                     else -> cache[key] = Entry(null, at + FAILURE_TTL_SECONDS * 1000L)
                 }
-                FileLog.d("Novagram ads: serve $placement -> HTTP $code")
+                FileLog.d("Navogram ads: serve $placement -> HTTP $code")
                 cb(null)
             }
 
             override fun onFailure(call: Call<AdsServeResponse>, t: Throwable) {
                 // Class name only: exception messages can carry the backend host.
-                FileLog.d("Novagram ads: serve $placement failed: ${t.javaClass.simpleName}${if (call.isCanceled) " (cancelled)" else ""}")
+                FileLog.d("Navogram ads: serve $placement failed: ${t.javaClass.simpleName}${if (call.isCanceled) " (cancelled)" else ""}")
                 if (call.isCanceled) return
                 // Network error / timeout: no retry now, the next open of this slot after a minute asks again.
                 cache[key] = Entry(null, SystemClock.elapsedRealtime() + FAILURE_TTL_SECONDS * 1000L)

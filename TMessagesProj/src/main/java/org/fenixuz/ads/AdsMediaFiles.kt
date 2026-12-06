@@ -92,7 +92,7 @@ object AdsMediaFiles {
                     val allowed = response.isSuccessful && body != null && size in 1..MAX_VIDEO_BYTES &&
                         DownloadController.getInstance(account).canDownloadMedia(DownloadController.AUTODOWNLOAD_TYPE_VIDEO, size)
                     if (!allowed) {
-                        FileLog.d("Novagram ads: ad video not downloaded (HTTP ${response.code}, $size bytes)")
+                        FileLog.d("Navogram ads: ad video not downloaded (HTTP ${response.code}, $size bytes)")
                         deliver(url, null)
                         return
                     }
@@ -103,7 +103,7 @@ object AdsMediaFiles {
                         if (temp.length() != size || !temp.renameTo(file)) throw IOException("incomplete")
                     } catch (e: Exception) {
                         temp.delete()
-                        FileLog.d("Novagram ads: ad video download failed: ${e.javaClass.simpleName}")
+                        FileLog.d("Navogram ads: ad video download failed: ${e.javaClass.simpleName}")
                         deliver(url, null)
                         return
                     }
@@ -112,7 +112,7 @@ object AdsMediaFiles {
             }
 
             override fun onFailure(call: Call, e: IOException) {
-                FileLog.d("Novagram ads: ad video download failed: ${e.javaClass.simpleName}")
+                FileLog.d("Navogram ads: ad video download failed: ${e.javaClass.simpleName}")
                 deliver(url, null)
             }
         })
@@ -145,7 +145,7 @@ object AdsMediaFiles {
             val frame = retriever.getFrameAtTime(0) ?: return null
             ImageLoader.scaleAndSaveImage(frame, 320f, 320f, 70, true).also { frame.recycle() }
         } catch (e: Exception) {
-            FileLog.d("Novagram ads: ad video frame failed: ${e.javaClass.simpleName}")
+            FileLog.d("Navogram ads: ad video frame failed: ${e.javaClass.simpleName}")
             null
         } finally {
             try {

@@ -148,12 +148,12 @@ object AdsEvents {
                     // tokens, and resending them would never be accepted.
                     response.isSuccessful -> {
                         val body = response.body()
-                        FileLog.d("Novagram ads: events ${batch.joinToString(",") { it.type }} -> accepted ${body?.accepted}, rejected ${body?.rejected}")
+                        FileLog.d("Navogram ads: events ${batch.joinToString(",") { it.type }} -> accepted ${body?.accepted}, rejected ${body?.rejected}")
                         done(batch, true)
                     }
                     // 400 = malformed batch, 403 = key refused: resending the same thing cannot succeed.
                     code == 400 || code == 403 -> {
-                        FileLog.d("Novagram ads: events dropped, HTTP $code")
+                        FileLog.d("Navogram ads: events dropped, HTTP $code")
                         done(batch, true)
                     }
                     // 60 requests per viewer per minute; the window resets at the start of the next minute.

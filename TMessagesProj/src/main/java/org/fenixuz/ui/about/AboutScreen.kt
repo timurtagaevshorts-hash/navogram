@@ -109,7 +109,7 @@ class AboutScreen : BaseFragment() {
         card.addView(logo, LinearLayout.LayoutParams(dp(96), dp(96)))
 
         card.addView(TextView(context).apply {
-            text = "Novagram"
+            text = "Navogram"
             setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText))
             typeface = AndroidUtilities.bold()
             textSize = 22f
@@ -134,7 +134,7 @@ class AboutScreen : BaseFragment() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
         }
-        chips.addView(chip(context, "Novagram", appVersion(context)), chipParams(true))
+        chips.addView(chip(context, "Navogram", appVersion(context)), chipParams(true))
         chips.addView(chip(context, "Telegram", TELEGRAM_BASE), chipParams(false))
         card.addView(chips, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
             topMargin = dp(18)

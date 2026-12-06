@@ -134,10 +134,10 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         MessagesController.getGlobalMainSettings().edit().putLong("intro_crashed_time", System.currentTimeMillis()).apply();
 
         titles = new CharSequence[]{
-                "Novagram"
+                "Navogram"
         };
         messages = new String[]{
-                "Welcome to our Novagram application. This is a very fast and powerful messenger."
+                "Welcome to our Navogram application. This is a very fast and powerful messenger."
         };
         return true;
     }

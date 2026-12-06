@@ -40,9 +40,9 @@ object LanguageCode {
         titlesLanguages.add(
             TitleLanguages(
                 1,
-                "Novagram settings",
-                "Novagram Sozlamalar",
-                "Novagram Настройки"
+                "Navogram settings",
+                "Navogram Sozlamalar",
+                "Navogram Настройки"
             )
         )
         titlesLanguages.add(
@@ -294,25 +294,25 @@ object LanguageCode {
         titlesLanguages.add(
             TitleLanguages(
                 45,
-                "Novagram AI BOT",
-                "Novagram AI BOT",
-                "Novagram AI BOT"
+                "Navogram AI BOT",
+                "Navogram AI BOT",
+                "Navogram AI BOT"
             )
         )
         titlesLanguages.add(
             TitleLanguages(
                 46,
-                "Novagram pic generator BOT",
-                "Novagram pic generator BOT",
-                "Генератор изображений Novagram BOT"
+                "Navogram pic generator BOT",
+                "Navogram pic generator BOT",
+                "Генератор изображений Navogram BOT"
             )
         )
         titlesLanguages.add(
             TitleLanguages(
                 47,
-                "Novagram Business",
-                "Novagram Business",
-                "Novagram Business"
+                "Navogram Business",
+                "Navogram Business",
+                "Navogram Business"
             )
         )
         titlesLanguages.add(
@@ -487,9 +487,9 @@ object LanguageCode {
         titlesLanguages.add(
             TitleLanguages(
                 75,
-                "Terms of Use for Novagram Premium",
-                "Novagram Premiumdan Foydalashish shartlari .",
-                "Условия использования Novagram Premium"
+                "Terms of Use for Navogram Premium",
+                "Navogram Premiumdan Foydalashish shartlari .",
+                "Условия использования Navogram Premium"
             )
         )
         titlesLanguages.add(
@@ -511,9 +511,9 @@ object LanguageCode {
         titlesLanguages.add(
             TitleLanguages(
                 78,
-                "Please read the Terms of Use for Novagram Premium before giving your consent.",
-                "Iltimos rozilik bildirishdan oldin Novagram Premiumdan Foydalashish shartlarini o'qib chiqing",
-                "Пожалуйста, прочитайте Условия использования Novagram Premium перед тем, как дать согласие."
+                "Please read the Terms of Use for Navogram Premium before giving your consent.",
+                "Iltimos rozilik bildirishdan oldin Navogram Premiumdan Foydalashish shartlarini o'qib chiqing",
+                "Пожалуйста, прочитайте Условия использования Navogram Premium перед тем, как дать согласие."
             )
         )
         titlesLanguages.add(TitleLanguages(79, "Subscription", "Obuna", "Подписка"))
@@ -617,9 +617,9 @@ object LanguageCode {
         titlesLanguages.add(
             TitleLanguages(
                 93,
-                "Novagram Clones",
-                "Novagram Klonlari",
-                "Клоны Novagram"
+                "Navogram Clones",
+                "Navogram Klonlari",
+                "Клоны Navogram"
             )
         )
         titlesLanguages.add(
@@ -641,9 +641,9 @@ object LanguageCode {
         titlesLanguages.add(
             TitleLanguages(
                 96,
-                "We offer you Novagram demo account",
-                "Sizga Novagram demo accountini taklif qilamiz",
-                "Предлагаем вам демо-аккаунт Novagram"
+                "We offer you Navogram demo account",
+                "Sizga Navogram demo accountini taklif qilamiz",
+                "Предлагаем вам демо-аккаунт Navogram"
             )
         )
         titlesLanguages.add(TitleLanguages(97, "Read me", "Meni o'qib chiqdim", "прочти меня"))
@@ -676,17 +676,17 @@ object LanguageCode {
         titlesLanguages.add(
             TitleLanguages(
                 103,
-                "Please update the application to use the full features of Novagram!",
-                "Novagramni to'liq imkoniyatlaridan foydalanishingiz uchun iltimos dasturni yangilang!",
-                "Пожалуйста, обновите приложение, чтобы использовать все возможности Novagram Messenger!"
+                "Please update the application to use the full features of Navogram!",
+                "Navogramni to'liq imkoniyatlaridan foydalanishingiz uchun iltimos dasturni yangilang!",
+                "Пожалуйста, обновите приложение, чтобы использовать все возможности Navogram Messenger!"
             )
         )
         titlesLanguages.add(
             TitleLanguages(
                 104,
-                "Novagram Features",
-                "Novagram Xususiyatlari",
-                "Особенности Novagram"
+                "Navogram Features",
+                "Navogram Xususiyatlari",
+                "Особенности Navogram"
             )
         )
         titlesLanguages.add(TitleLanguages(105, "Clear", "Tozalash", "Очистить"))
@@ -973,9 +973,9 @@ object LanguageCode {
         titlesLanguages.add(
             TitleLanguages(
                 148,
-                "Will you add default folders to Novagram ?",
-                "Novagramning standart jiltlarini qo'shasizmi ?",
-                "Добавите ли вы папки по умолчанию в Novagram ?"
+                "Will you add default folders to Navogram ?",
+                "Navogramning standart jiltlarini qo'shasizmi ?",
+                "Добавите ли вы папки по умолчанию в Navogram ?"
             )
         )
         titlesLanguages.add(TitleLanguages(149, "text", "matn", "текст"))
@@ -1001,9 +1001,9 @@ object LanguageCode {
         titlesLanguages.add(
             TitleLanguages(
                 155,
-                "Number of Novagram users",
-                "Novagram foydalanuvchilari soni",
-                "Количество пользователей Novagram"
+                "Number of Navogram users",
+                "Navogram foydalanuvchilari soni",
+                "Количество пользователей Navogram"
             )
         )
         titlesLanguages.add(
@@ -1260,9 +1260,9 @@ object LanguageCode {
         titlesLanguages.add(
             TitleLanguages(
                 204,
-                "Set a time, choose a sound, and if you receive a message from any chat that you haven't read by the time you set, Novagram will notify you that there is an unread message. This will help you not to miss any message! You can easily turn this feature on or off from the left menu in the main chat window!",
-                "Vaqt belgilang, ovozni tanlang va sizga har qanday suhbatlardan kelgan xabar belgilagan vaqtingizgacha o'qimasangiz Novagram sizni o'qilmaga xabar borligi haqida ogoxlantiradi. Bu esa biror xabar etiborsiz qolmasligiga yordam beradi! Bu funksiyani siz asosiy suhbatlar oynasidachi chap menudan ham osongina o'chirib yoqishingiz mumkun!",
-                "Установите время, выберите звук, и если вы получите сообщение из любого чата, которое вы не прочитали к установленному вами времени, Novagram уведомит вас о наличии непрочитанного сообщения. Это поможет вам не пропустить ни одного сообщения! Вы можете легко включить или выключить эту функцию из левого меню в главном окне чата!"
+                "Set a time, choose a sound, and if you receive a message from any chat that you haven't read by the time you set, Navogram will notify you that there is an unread message. This will help you not to miss any message! You can easily turn this feature on or off from the left menu in the main chat window!",
+                "Vaqt belgilang, ovozni tanlang va sizga har qanday suhbatlardan kelgan xabar belgilagan vaqtingizgacha o'qimasangiz Navogram sizni o'qilmaga xabar borligi haqida ogoxlantiradi. Bu esa biror xabar etiborsiz qolmasligiga yordam beradi! Bu funksiyani siz asosiy suhbatlar oynasidachi chap menudan ham osongina o'chirib yoqishingiz mumkun!",
+                "Установите время, выберите звук, и если вы получите сообщение из любого чата, которое вы не прочитали к установленному вами времени, Navogram уведомит вас о наличии непрочитанного сообщения. Это поможет вам не пропустить ни одного сообщения! Вы можете легко включить или выключить эту функцию из левого меню в главном окне чата!"
             )
         )
         titlesLanguages.add(
@@ -1401,9 +1401,9 @@ object LanguageCode {
         titlesLanguages.add(
             TitleLanguages(
                 220,
-                "Enter the number of requests and choose to accept or not. Click the Start button. Then Novagram will automatically accept or reject Join requests based on the amount and selection you entered. We recommend that you do not leave the chat while this feature is running!",
-                "So'rovlar sonini kiriting va qabul qilish yoki qabul qilmaslikni tanlang. Boshlash tugmasini bosing. Shunda siz kiritgan miqdor va tanlov bo'yicha Novagram avtomatik Qo'shilish so'rovlarni qabul qiladi yoki qilmaydi. Faqat bu Funksiya ishlayotganda suhbatdan chiqmaslikni tafsiya qilamiz!",
-                "Введите количество запросов и выберите, принять или отклонить. Нажмите кнопку «Старт». После этого Novagram автоматически примет или отклонит запросы на присоединение в зависимости от количества и выбранного вами варианта. Рекомендуем не выходить из чата, пока эта функция активна!"
+                "Enter the number of requests and choose to accept or not. Click the Start button. Then Navogram will automatically accept or reject Join requests based on the amount and selection you entered. We recommend that you do not leave the chat while this feature is running!",
+                "So'rovlar sonini kiriting va qabul qilish yoki qabul qilmaslikni tanlang. Boshlash tugmasini bosing. Shunda siz kiritgan miqdor va tanlov bo'yicha Navogram avtomatik Qo'shilish so'rovlarni qabul qiladi yoki qilmaydi. Faqat bu Funksiya ishlayotganda suhbatdan chiqmaslikni tafsiya qilamiz!",
+                "Введите количество запросов и выберите, принять или отклонить. Нажмите кнопку «Старт». После этого Navogram автоматически примет или отклонит запросы на присоединение в зависимости от количества и выбранного вами варианта. Рекомендуем не выходить из чата, пока эта функция активна!"
             )
         )
 
@@ -1482,9 +1482,9 @@ object LanguageCode {
         titlesLanguages.add(
             TitleLanguages(
                 229,
-                "Ad by Novagram",
-                "Novagram reklamasi",
-                "Реклама Novagram"
+                "Ad by Navogram",
+                "Navogram reklamasi",
+                "Реклама Navogram"
             )
         )
         titlesLanguages.add(
@@ -1676,7 +1676,7 @@ object LanguageCode {
         titlesLanguages.add(TitleLanguages(302, "Edit text", "Matnni tahrirlash", "Изменить текст"))
         titlesLanguages.add(TitleLanguages(303, "Save changes?", "O'zgarishlarni saqlansinmi?", "Сохранить изменения?"))
         titlesLanguages.add(TitleLanguages(304, "Save changes to your auto text?", "Avto matn o'zgarishlarini saqlaysizmi?", "Сохранить изменения авто-текста?"))
-        titlesLanguages.add(TitleLanguages(305, "Novagram Settings", "Novagram Sozlamalar", "Настройки Novagram"))
+        titlesLanguages.add(TitleLanguages(305, "Navogram Settings", "Navogram Sozlamalar", "Настройки Navogram"))
         titlesLanguages.add(TitleLanguages(306, "One-time voice & video", "Bir martalik ovoz va video", "Одноразовые голосовые и видео"))
         titlesLanguages.add(TitleLanguages(307, "Send voice messages and round videos as view-once by default", "Ovozli xabar va dumaloq videolarni standart holatda bir martalik yuborish", "Отправлять голосовые и кружочки как одноразовые по умолчанию"))
         titlesLanguages.add(TitleLanguages(308, "Voice to text", "Ovozni matnga o'girish", "Голос в текст"))
@@ -1708,7 +1708,7 @@ object LanguageCode {
         titlesLanguages.add(TitleLanguages(331, "No text found", "Matn topilmadi", "Текст не найден"))
         titlesLanguages.add(TitleLanguages(332, "Recognizing…", "Aniqlanmoqda…", "Распознавание…"))
         titlesLanguages.add(TitleLanguages(333, "Analytics", "Analitika", "Аналитика"))
-        titlesLanguages.add(TitleLanguages(334, "Number of Novagram users", "Novagram foydalanuvchilari soni", "Количество пользователей Novagram"))
+        titlesLanguages.add(TitleLanguages(334, "Number of Navogram users", "Navogram foydalanuvchilari soni", "Количество пользователей Navogram"))
         titlesLanguages.add(TitleLanguages(335, "Active accounts", "Faol akkauntlar", "Активные аккаунты"))
         titlesLanguages.add(TitleLanguages(336, "App usage numbers", "Ilovadan foydalanish ko'rsatkichlari", "Показатели использования приложения"))
         titlesLanguages.add(TitleLanguages(337, "What is this", "Bu nima", "Что это?"))
@@ -1719,7 +1719,7 @@ object LanguageCode {
         titlesLanguages.add(TitleLanguages(342, "Ghost button on home", "Asosiy oynada Sharpa tugmasi", "Кнопка призрака на главном экране"))
         titlesLanguages.add(TitleLanguages(343, "Show a quick toggle next to search to turn Ghost mode on/off from the chat list", "Sharpa rejimini suhbatlar ro'yxatidan tez yoqib-o'chirish uchun qidiruv yonida tugma chiqaradi", "Показывать кнопку рядом с поиском для быстрого включения/выключения режима призрака из списка чатов"))
         titlesLanguages.add(TitleLanguages(344, "Bots", "Botlar", "Боты"))
-        titlesLanguages.add(TitleLanguages(345, "Novagram bots", "Novagram botlari", "Боты Novagram"))
+        titlesLanguages.add(TitleLanguages(345, "Navogram bots", "Navogram botlari", "Боты Navogram"))
         titlesLanguages.add(TitleLanguages(346, "Handy bots — tap to open and start", "Foydali botlar — bosib oching va ishga tushiring", "Полезные боты — нажмите, чтобы открыть и запустить"))
         titlesLanguages.add(TitleLanguages(347, "Media & downloads", "Media va yuklab olish", "Медиа и загрузки"))
         titlesLanguages.add(TitleLanguages(348, "Media editing", "Media tahrirlash", "Редактирование медиа"))
@@ -1738,13 +1738,13 @@ object LanguageCode {
         titlesLanguages.add(TitleLanguages(361, "Company", "Kompaniya", "Компания"))
         titlesLanguages.add(TitleLanguages(362, "Website", "Veb-sayt", "Веб-сайт"))
         titlesLanguages.add(TitleLanguages(363, "Email", "Email", "Эл. почта"))
-        titlesLanguages.add(TitleLanguages(364, "A legally registered technology company in Uzbekistan. We built Novagram to give people fast, secure, and effortless communication.", "Biz — O'zbekistonda rasmiy ro'yxatdan o'tgan texnologiya kompaniyasimiz. Odamlarga tez, xavfsiz va qulay muloqotni taqdim etuvchi Novagram ilovasini ishlab chiqqanmiz.", "Официально зарегистрированная в Узбекистане технологическая компания. Мы создали Novagram, чтобы общение было быстрым, безопасным и удобным."))
+        titlesLanguages.add(TitleLanguages(364, "A legally registered technology company in Uzbekistan. We built Navogram to give people fast, secure, and effortless communication.", "Biz — O'zbekistonda rasmiy ro'yxatdan o'tgan texnologiya kompaniyasimiz. Odamlarga tez, xavfsiz va qulay muloqotni taqdim etuvchi Navogram ilovasini ishlab chiqqanmiz.", "Официально зарегистрированная в Узбекистане технологическая компания. Мы создали Navogram, чтобы общение было быстрым, безопасным и удобным."))
         titlesLanguages.add(TitleLanguages(365, "App version", "Ilova versiyasi", "Версия приложения"))
         titlesLanguages.add(TitleLanguages(366, "Secure messenger", "Xavfsiz messenjer", "Безопасный мессенджер"))
         titlesLanguages.add(TitleLanguages(367, "Founded 2022", "2022-yilda tashkil topgan", "Основана в 2022 году"))
         titlesLanguages.add(TitleLanguages(368, "Republic of Uzbekistan", "O'zbekiston Respublikasi", "Республика Узбекистан"))
         titlesLanguages.add(TitleLanguages(369, "Leave a review on RuStore", "RuStore'da sharh qoldiring", "Оставьте отзыв в RuStore"))
-        titlesLanguages.add(TitleLanguages(370, "Novagram website", "Novagram sayti", "Сайт Novagram"))
+        titlesLanguages.add(TitleLanguages(370, "Navogram website", "Navogram sayti", "Сайт Navogram"))
         titlesLanguages.add(TitleLanguages(371, "Company website", "Kompaniya sayti", "Сайт компании"))
         titlesLanguages.add(TitleLanguages(372, "No secret chats", "Yashirin chatlar yo'q", "Нет секретных чатов"))
         titlesLanguages.add(TitleLanguages(373, "Not a stranger", "Begona emas", "Не незнакомец"))
@@ -1970,9 +1970,9 @@ object LanguageCode {
         // first sentence; the tour shows all of it, including where a chat gets locked in the first place.
         // "chat menu" in words: a ⋮ glyph in the tour bubble's font reads as a colon.
         titlesLanguages.add(TitleLanguages(496,
-            "Change the common password of your locked chats. To lock a chat: chat menu → Novagram Settings.",
-            "Qulflangan suhbatlaringizning umumiy parolini almashtiring. Suhbatni qulflash: suhbat menyusi → Novagram Sozlamalar.",
-            "Смените общий пароль заблокированных чатов. Чтобы заблокировать чат: меню чата → Настройки Novagram."))
+            "Change the common password of your locked chats. To lock a chat: chat menu → Navogram Settings.",
+            "Qulflangan suhbatlaringizning umumiy parolini almashtiring. Suhbatni qulflash: suhbat menyusi → Navogram Sozlamalar.",
+            "Смените общий пароль заблокированных чатов. Чтобы заблокировать чат: меню чата → Настройки Navogram."))
         // Names of the app icon colours (Settings → Chat settings → App icon). Telegram's cloud packs
         // don't have them, so outside English and Arabic they used to show in English.
         titlesLanguages.add(TitleLanguages(497, "Purple", "Binafsha", "Фиолетовая"))
@@ -2000,9 +2000,9 @@ object LanguageCode {
         // a ⋮ glyph in the tour bubble's font reads as a colon.
         titlesLanguages.add(TitleLanguages(509, "Lock chats with a code", "Suhbatlarni kod bilan qulflash", "Блокировка чатов кодом"))
         titlesLanguages.add(TitleLanguages(510,
-            "To lock a chat: chat menu → Novagram Settings → Lock chat. The common password and fingerprint unlock set here apply to every locked chat.",
-            "Suhbatni qulflash: suhbat menyusi → Novagram Sozlamalar → Suhbatni qulflash. Bu yerdagi umumiy parol va barmoq izi sozlamasi barcha qulflangan suhbatlarga tegishli.",
-            "Чтобы заблокировать чат: меню чата → Настройки Novagram → Заблокировать чат. Общий пароль и вход по отпечатку здесь действуют на все заблокированные чаты."))
+            "To lock a chat: chat menu → Navogram Settings → Lock chat. The common password and fingerprint unlock set here apply to every locked chat.",
+            "Suhbatni qulflash: suhbat menyusi → Navogram Sozlamalar → Suhbatni qulflash. Bu yerdagi umumiy parol va barmoq izi sozlamasi barcha qulflangan suhbatlarga tegishli.",
+            "Чтобы заблокировать чат: меню чата → Настройки Navogram → Заблокировать чат. Общий пароль и вход по отпечатку здесь действуют на все заблокированные чаты."))
         // A chat's Novagram settings, for a chat locked with its own code.
         titlesLanguages.add(TitleLanguages(511, "Change this chat's code", "Bu suhbat kodini o'zgartirish", "Изменить код этого чата"))
         // Novagram settings, under "Save deleted messages": the size of the current account's saved history and
@@ -2048,7 +2048,7 @@ object LanguageCode {
             "Joining on %1\$d accounts, about %2\$d min…",
             "%1\$d ta akkaunt bilan qo'shilmoqda, taxminan %2\$d daqiqa…",
             "Вход %1\$d аккаунтами, около %2\$d мин…"))
-        titlesLanguages.add(TitleLanguages(525, "Rate Novagram", "Novagram'ni baholash", "Оценить Novagram"))
+        titlesLanguages.add(TitleLanguages(525, "Rate Navogram", "Navogram'ni baholash", "Оценить Navogram"))
         titlesLanguages.add(TitleLanguages(526, "Send feedback", "Fikr yuborish", "Отправить отзыв"))
         // Call recording (org.fenixuz.callrec), 527–566: the same words as the iOS/macOS apps where they overlap.
         // NOTE: getMyTitles() indexes this list by position, so an id is never removed, only emptied.
@@ -2061,7 +2061,7 @@ object LanguageCode {
         titlesLanguages.add(TitleLanguages(533, "", "", "")) // unused: former settings footer; the list is positional, so the slot stays
         titlesLanguages.add(TitleLanguages(534, "", "", "")) // unused: former settings footer; the list is positional, so the slot stays
         titlesLanguages.add(TitleLanguages(535, "", "", "")) // unused: former settings footer; the list is positional, so the slot stays
-        titlesLanguages.add(TitleLanguages(536, "🔴 I'm recording this call (Novagram)", "🔴 Men bu qo'ng'iroqni yozib olyapman (Novagram)", "🔴 Я записываю этот звонок (Novagram)"))
+        titlesLanguages.add(TitleLanguages(536, "🔴 I'm recording this call (Navogram)", "🔴 Men bu qo'ng'iroqni yozib olyapman (Navogram)", "🔴 Я записываю этот звонок (Navogram)"))
         titlesLanguages.add(TitleLanguages(537, "Record this call?", "Qo'ng'iroq yozib olinsinmi?", "Записать звонок?"))
         titlesLanguages.add(TitleLanguages(538, "The other person will get a message in this chat that you are recording the call. In some countries recording without consent is illegal. The recording stays on this device.", "Suhbatdoshingizga shu chatda qo'ng'iroqni yozib olayotganingiz haqida xabar boradi. Ba'zi mamlakatlarda roziliksiz yozib olish qonunga zid. Yozuv faqat shu qurilmada qoladi.", "Собеседник получит в этом чате сообщение о том, что вы записываете звонок. В некоторых странах запись без согласия запрещена законом. Запись остаётся только на этом устройстве."))
         titlesLanguages.add(TitleLanguages(539, "Continue", "Davom etish", "Продолжить"))
@@ -2077,7 +2077,7 @@ object LanguageCode {
         titlesLanguages.add(TitleLanguages(549, "Delete all recordings", "Barcha yozuvlarni o'chirish", "Удалить все записи"))
         titlesLanguages.add(TitleLanguages(550, "Delete this recording? This cannot be undone.", "Bu yozuv o'chirilsinmi? Buni qaytarib bo'lmaydi.", "Удалить эту запись? Это нельзя отменить."))
         titlesLanguages.add(TitleLanguages(551, "Delete all %1\$d recordings? This cannot be undone.", "Barcha %1\$d ta yozuv o'chirilsinmi? Buni qaytarib bo'lmaydi.", "Удалить все записи (%1\$d)? Это нельзя отменить."))
-        titlesLanguages.add(TitleLanguages(552, "Saved to Music › Novagram Call Recordings", "Musiqa › Novagram Call Recordings papkasiga saqlandi", "Сохранено в Музыка › Novagram Call Recordings"))
+        titlesLanguages.add(TitleLanguages(552, "Saved to Music › Navogram Call Recordings", "Musiqa › Navogram Call Recordings papkasiga saqlandi", "Сохранено в Музыка › Navogram Call Recordings"))
         titlesLanguages.add(TitleLanguages(553, "Stop recording", "Yozishni to'xtatish", "Остановить запись"))
         titlesLanguages.add(TitleLanguages(554, "%1\$d recordings · %2\$s", "%1\$d ta yozuv · %2\$s", "Записей: %1\$d · %2\$s"))
         titlesLanguages.add(TitleLanguages(555, "", "", "")) // unused: former section header; slot kept (positional list)
@@ -2091,7 +2091,7 @@ object LanguageCode {
         titlesLanguages.add(TitleLanguages(563, "High (30 fps)", "Yuqori sifat (30 kadr/s)", "Высокое (30 кадр/с)"))
         titlesLanguages.add(TitleLanguages(564, "", "", "")) // unused: former settings footer; the list is positional, so the slot stays
         titlesLanguages.add(TitleLanguages(565, "Video", "Video", "Видео"))
-        titlesLanguages.add(TitleLanguages(566, "Saved to Movies › Novagram Call Recordings", "Filmlar › Novagram Call Recordings papkasiga saqlandi", "Сохранено в Фильмы › Novagram Call Recordings"))
+        titlesLanguages.add(TitleLanguages(566, "Saved to Movies › Navogram Call Recordings", "Filmlar › Navogram Call Recordings papkasiga saqlandi", "Сохранено в Фильмы › Navogram Call Recordings"))
         titlesLanguages.add(TitleLanguages(567, "Keep recordings", "Saqlash muddati", "Хранить записи"))
         titlesLanguages.add(TitleLanguages(568, "Forever", "Doimiy", "Всегда"))
         titlesLanguages.add(TitleLanguages(569, "1 week", "1 hafta", "1 неделя"))

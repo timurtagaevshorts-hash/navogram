@@ -56,7 +56,7 @@ object AppReview {
     private const val PLAY_INSTALLER = "com.android.vending"
 
     /** Published store package IDs: fixed, so a store link never breaks on a suffixed debug build. */
-    const val PLAY_PACKAGE = "uz.codingtech.messengerapp"
+    const val PLAY_PACKAGE = "uz.navogram.app"
     const val RUSTORE_PACKAGE = "org.messenger_pro.messenger"
     /** The support admin "Send feedback" opens a chat with. */
     const val SUPPORT_ADMIN = "Avazbekedu"
@@ -201,7 +201,7 @@ object AppReview {
         false
     }
 
-    // ---- Settings rows ("Rate Novagram", "Send feedback") ----
+    // ---- Settings rows ("Rate Navogram", "Send feedback") ----
 
     /** Opens this build's store page: RuStore for the RuStore build, Google Play otherwise. A tap, not the card. */
     @JvmStatic

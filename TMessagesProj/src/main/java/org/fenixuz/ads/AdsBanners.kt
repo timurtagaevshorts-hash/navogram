@@ -118,9 +118,9 @@ object AdsBanners {
                     state.banners = active.mapNotNull { toBanner(it) }
                     state.nextFetchAt = SystemClock.elapsedRealtime() + REFRESH_MS
                     pruneDismissed(userId, active)
-                    FileLog.d("Novagram ads: banners -> ${state.banners.size}")
+                    FileLog.d("Navogram ads: banners -> ${state.banners.size}")
                 } else {
-                    FileLog.d("Novagram ads: banners -> HTTP $code")
+                    FileLog.d("Navogram ads: banners -> HTTP $code")
                     when (code) {
                         401, 403 -> {
                             keyRejected = true
@@ -136,7 +136,7 @@ object AdsBanners {
             override fun onFailure(call: Call<Array<SystemBanner>>, t: Throwable) {
                 state.call = null
                 // Class name only: exception messages can carry the backend host.
-                FileLog.d("Novagram ads: banners failed: ${t.javaClass.simpleName}")
+                FileLog.d("Navogram ads: banners failed: ${t.javaClass.simpleName}")
             }
         })
     }
@@ -158,7 +158,7 @@ object AdsBanners {
     private fun parseTime(s: String): Long? = try {
         OffsetDateTime.parse(s.trim()).toInstant().toEpochMilli()
     } catch (e: Exception) {
-        FileLog.d("Novagram ads: banner ends_at unreadable")
+        FileLog.d("Navogram ads: banner ends_at unreadable")
         null
     }
 
@@ -176,7 +176,7 @@ object AdsBanners {
             override fun onResponse(call: Call<Void>, response: Response<Void>) {
                 dismissInFlight.remove(inFlight)
                 val code = response.code()
-                FileLog.d("Novagram ads: banner dismiss -> HTTP $code")
+                FileLog.d("Navogram ads: banner dismiss -> HTTP $code")
                 when {
                     // Done (again), not dismissible, or deleted from the backend: nothing to send again.
                     response.isSuccessful || code == 400 || code == 404 -> editSet(KEY_PENDING + userId) { it.remove(id) }
@@ -187,7 +187,7 @@ object AdsBanners {
 
             override fun onFailure(call: Call<Void>, t: Throwable) {
                 dismissInFlight.remove(inFlight)
-                FileLog.d("Novagram ads: banner dismiss failed: ${t.javaClass.simpleName}")
+                FileLog.d("Navogram ads: banner dismiss failed: ${t.javaClass.simpleName}")
             }
         })
     }
@@ -196,7 +196,7 @@ object AdsBanners {
         AdsRetrofitClient.eventsService.bannerClick(BannerClickRequest(id)).enqueue(object : Callback<Void> {
             override fun onResponse(call: Call<Void>, response: Response<Void>) {
                 val code = response.code()
-                FileLog.d("Novagram ads: banner click -> HTTP $code")
+                FileLog.d("Navogram ads: banner click -> HTTP $code")
                 if (code == 401 || code == 403) {
                     keyRejected = true
                 } else if (retry && code >= 500) {
@@ -205,7 +205,7 @@ object AdsBanners {
             }
 
             override fun onFailure(call: Call<Void>, t: Throwable) {
-                FileLog.d("Novagram ads: banner click failed: ${t.javaClass.simpleName}")
+                FileLog.d("Navogram ads: banner click failed: ${t.javaClass.simpleName}")
                 if (retry) retryClick(id)
             }
         })
