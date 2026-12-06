@@ -508,6 +508,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     private ViewPage[] viewPages;
     private ActionBarMenuItem passcodeItem;
     private ActionBarMenuItem ghostItem;
+    private org.fenixuz.ui.ghost_menu.GhostModePill ghostPill;
     private ActionBarMenuItem downloadsItem;
     private DownloadProgressIcon downloadProgressIcon;
     private boolean downloadsItemVisible;
@@ -4817,6 +4818,22 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             });
             topPanelLayout.addView(dialogsHintCell);
 
+            // Navogram: labelled Ghost-mode pill above the chat list (the unlabelled action-bar
+            // icon above stays behind the "show on action bar" opt-in).
+            ghostPill = new org.fenixuz.ui.ghost_menu.GhostModePill(context);
+            ghostPill.setOnClickListener(v -> {
+                org.fenixuz.utils.GhostVariable.INSTANCE.changeGhostMode();
+                boolean on = org.fenixuz.utils.GhostVariable.INSTANCE.getGhostMode();
+                ghostPill.applyState(on, true);
+                Toast.makeText(getContext(),
+                    org.fenixuz.utils.LanguageCode.INSTANCE.getMyTitles(on ? 577 : 578),
+                    Toast.LENGTH_SHORT).show();
+            });
+            topPanelLayout.addView(ghostPill);
+            topPanelLayout.setPriority(ghostPill, 3);
+            topPanelLayout.setDebugName(ghostPill, "ghost pill");
+            topPanelLayout.setViewVisible(ghostPill, true, false);
+
 
             if (communityId != 0) {
                 communityPendingRequests = new CommunityRequestsCell(context, resourceProvider, true);
@@ -7046,6 +7063,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     //  • OFF → tint the ghost to the same color as the search / dots icons so it blends into the bar.
     //  • ON  → clear the tint so the ghost shows its own colors (blue body + red "lit" eyes).
     private void updateGhostButton() {
+        if (ghostPill != null) {
+            ghostPill.applyState(org.fenixuz.utils.GhostVariable.INSTANCE.getGhostMode(), false);
+        }
         if (ghostItem == null) {
             return;
         }
