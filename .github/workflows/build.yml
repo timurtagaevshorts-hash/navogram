@@ -1,0 +1,168 @@
+name: Build Navogram
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'What to build'
+        type: choice
+        default: debug
+        options:
+          - debug
+          - release
+          - both
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  APP_PACKAGE: uz.navogram.app
+  APP_VERSION_CODE: 1
+  APP_VERSION_NAME: 1.0.0
+
+jobs:
+  build:
+    name: ${{ inputs.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+                      /opt/hostedtoolcache/CodeQL "$AGENT_TOOLSDIRECTORY" || true
+          df -h /
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0 ndk;27.2.12479018 cmake;3.22.1'
+          log-accepted-android-sdk-licenses: 'false'
+
+      - name: Write gradle.properties
+        run: |
+          cat > gradle.properties <<EOF
+          APP_PACKAGE=$APP_PACKAGE
+          APP_VERSION_CODE=$APP_VERSION_CODE
+          APP_VERSION_NAME=$APP_VERSION_NAME
+          IS_PRIVATE=false
+          RELEASE_KEY_PASSWORD=$RELEASE_KEY_PASSWORD
+          RELEASE_KEY_ALIAS=$RELEASE_KEY_ALIAS
+          RELEASE_STORE_PASSWORD=$RELEASE_STORE_PASSWORD
+          org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=512m -XX:ReservedCodeCacheSize=192m -XX:+UseG1GC -Dfile.encoding=UTF-8
+          kotlin.daemon.jvmargs=-Xmx1536m -XX:MaxMetaspaceSize=384m -Dfile.encoding=UTF-8
+          org.gradle.parallel=true
+          org.gradle.caching=true
+          android.useAndroidX=true
+          android.enableJetifier=true
+          android.defaults.buildfeatures.buildconfig=true
+          android.nonTransitiveRClass=false
+          android.nonFinalResIds=false
+          android.enableR8.fullMode=true
+          EOF
+        env:
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+
+      - name: Write local.properties
+        run: |
+          {
+            echo "sdk.dir=$ANDROID_HOME"
+            echo "TELEGRAM_APP_ID=$TELEGRAM_APP_ID"
+            echo "TELEGRAM_APP_HASH=$TELEGRAM_APP_HASH"
+          } > local.properties
+        env:
+          TELEGRAM_APP_ID: ${{ secrets.TELEGRAM_APP_ID }}
+          TELEGRAM_APP_HASH: ${{ secrets.TELEGRAM_APP_HASH }}
+
+      - name: Install release keystore
+        env:
+          RELEASE_KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_B64 }}
+        run: |
+          printf '%s' "$RELEASE_KEYSTORE_B64" | base64 -d > TMessagesProj/config/release.keystore
+          ls -l TMessagesProj/config/release.keystore
+
+      - name: Provide google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > TMessagesProj_App/google-services.json
+          else
+            # Upstream keeps its real Firebase project private. This stub only satisfies the
+            # google-services plugin, so a test build can run; crash reporting stays dead.
+            cat > TMessagesProj_App/google-services.json <<EOF
+          {
+            "project_info": {
+              "project_id": "navogram-stub",
+              "project_number": "000000000000",
+              "firebase_url": "https://navogram-stub.firebaseio.com",
+              "storage_bucket": "navogram-stub.appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:000000000000:android:000000000000",
+                  "android_client_info": { "package_name": "$APP_PACKAGE" }
+                },
+                "oauth_client": [],
+                "api_key": [ { "current_key": "AIzaSyA00000000000000000000000000000000" } ],
+                "services": { "analytics_enabled": false, "crashlytics_enabled": false }
+              }
+            ],
+            "configuration_version": "1"
+          }
+          EOF
+          fi
+          cat TMessagesProj_App/google-services.json
+
+      - name: Restore Gradle caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/caches/transforms-4
+            ~/.gradle/caches/build-cache-1
+            ~/.android/build-cache
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/build.gradle', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Build debug APK
+        if: inputs.target == 'debug' || inputs.target == 'both'
+        run: ./gradlew --no-daemon :TMessagesProj_App:assembleAfatDebug
+
+      - name: Build release AAB
+        if: inputs.target == 'release' || inputs.target == 'both'
+        run: ./gradlew --no-daemon :TMessagesProj_App:bundleBundleAfatRelease
+
+      - name: Collect artifacts
+        if: always()
+        run: |
+          mkdir -p out
+          find TMessagesProj_App/build/outputs -type f \( -name '*.apk' -o -name '*.aab' \) -exec ls -lh {} \;
+          cp TMessagesProj_App/build/outputs/apk/afat/debug/*.apk out/navogram-debug.apk 2>/dev/null || true
+          cp TMessagesProj_App/build/outputs/bundle/bundleAfatRelease/*.aab out/navogram-release.aab 2>/dev/null || true
+          ls -lh out
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: navogram-${{ inputs.target }}
+          path: out/
+          if-no-files-found: warn
+          retention-days: 30
