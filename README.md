@@ -173,9 +173,9 @@ Android source. See [LICENSE](LICENSE).
 
 ## Privacy Policy
 
-> **TODO before release.** Navogram ships no privacy policy of its own yet. The upstream text lives at
-> [novagram.org/privacy](https://novagram.org/privacy), but it names VipAds LLC as the controller, so it
-> cannot be reused as-is.
+[docs/privacy.html](https://timurtagaevshorts-hash.github.io/navogram/privacy.html) — English and Uzbek,
+served from this repository through GitHub Pages and linked from the Google Play listing. The upstream text
+at [novagram.org/privacy](https://novagram.org/privacy) names VipAds LLC as the controller and is not reused.
 
 ## Disclaimer
 
