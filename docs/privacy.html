@@ -31,9 +31,9 @@ Contact: <a href="mailto:tolinjonofficel@gmail.com">tolinjonofficel@gmail.com</a
 Source code: <a href="https://github.com/timurtagaevshorts-hash/navogram">github.com/timurtagaevshorts-hash/navogram</a>.</p>
 
 <h2>2. The servers the app talks to</h2>
-<p>Navogram has no account system of ours, no analytics endpoint and no advertising SDK. It does not
+<p>Navogram has no account system of ours and no advertising SDK. It does not
 create a profile about you, does not sell or share personal data with advertisers, and shows no ads.
-Traffic leaves your phone to three kinds of destination, each of them tied to a feature you use:</p>
+Traffic leaves your phone to four kinds of destination, each of them tied to a feature you use:</p>
 <ul>
   <li><strong>Telegram's servers</strong> — everything about your account, chats and media.</li>
   <li><strong>Deezer and YouTube</strong> — the Music tab requests <code>api.deezer.com</code> and
@@ -44,7 +44,16 @@ Traffic leaves your phone to three kinds of destination, each of them tied to a 
       (<code>yuzgram-ai-proxy.timurtagaevshorts.workers.dev</code>) that returns the same Music search
       results faster on weak networks. The only data it receives is the text you typed into the Music
       search box; Cloudflare keeps its standard request logs (IP address, timestamp) for abuse
-      protection. Nothing is stored in a database of ours, and no feature needs an account with us.</li>
+      protection. Nothing about that search is stored in a database of ours, and no feature needs an
+      account with us.</li>
+  <li><strong>One anonymous Lenta counter run by us</strong> — a Cloudflare Worker
+      (<code>navogram-lenta.timurtagaevshorts.workers.dev</code>) that adds up only how often Lenta cards
+      were opened, viewed, reacted to and joined, grouped by public channel name. Each installation sends
+      a random 16-character identifier generated inside the app (<code>installation_id</code>); it is not
+      derived from and not linked to your phone number, account, name or contacts, and no message text,
+      chat list or account data is sent with it. The channel list and the posts themselves arrive through
+      Telegram's servers, and a reaction you leave is a real Telegram reaction on the channel's own post.
+      Cloudflare keeps its standard request logs (IP address, timestamp) for abuse protection.</li>
 </ul>
 
 <h2>3. Your messages are handled by Telegram</h2>
@@ -65,6 +74,11 @@ to those servers. We neither receive nor store your messages.</p>
       are the audio files the app caches for offline listening. If you press save/download, a copy is
       also written into your phone's public <code>Music/Navogram</code> folder so other players and a file
       manager can see it. None of this is uploaded to us.</li>
+  <li><strong>Lenta</strong> — the curated channel list and the posts already shown are cached in the
+      app's private storage on your device. The Lenta tab also generates one random installation
+      identifier (<code>installation_id</code>, a 16-character string) that is created and kept only on
+      your phone; it is sent with anonymous usage counts (see section 2) so that the totals are not
+      attributed to any account. No post text, channel content or contact data is uploaded for this.</li>
   <li><strong>Downloaded media</strong> — files you choose to save.</li>
 </ul>
 
@@ -91,8 +105,11 @@ collected from users. If this changes, this page will be updated first and the G
 declaration will be updated to match.</p>
 
 <h2>7. Retention and deletion</h2>
-<p>We hold nothing on our side, so there is nothing of ours to delete. To remove what the app keeps on your
-phone: log out and uninstall the app, which deletes its private storage. To remove your account and the
+<p>We hold nothing that identifies you on our side. To remove what the app keeps on your
+phone: log out and uninstall the app, which deletes its private storage — the
+<code>installation_id</code> with it, so the Lenta counter can no longer group your earlier events.
+Rows behind that counter hold only a random identifier, an event type and a public channel name; mail us
+and we delete them by <code>installation_id</code>. To remove your account and the
 message history stored by Telegram, use Telegram's own account deletion
 (<a href="https://telegram.org/faq">telegram.org/faq</a>).</p>
 
@@ -117,9 +134,9 @@ dasturchi tomonidan tujaro-notijorat loyiha sifatida yuritiladi va Telegram FZ-L
 Manba kodi: <a href="https://github.com/timurtagaevshorts-hash/navogram">github.com/timurtagaevshorts-hash/navogram</a>.</p>
 
 <h2 class="uz">2. Ilova qaysi serverlarga ulanadi</h2>
-<p class="uz">Ilovada bizning alohida hisob tizimimiz, statistika yig'adigan kanalimiz yoki reklama
+<p class="uz">Ilovada bizning alohida hisob tizimimiz yoki reklama
 SDK'imiz yo'q. Siz haqingizda profil tuzilmaydi, ma'lumotlar reklamacilarga sotilmaydi va ilovada
-reklama yo'q. Trafik telefoningizdan uch turdagi manzilga chiqadi — har biri siz ishlatadigan
+reklama yo'q. Trafik telefoningizdan to'rt turdagi manzilga chiqadi — har biri siz ishlatadigan
 funksiyaga bog'liq:</p>
 <ul>
   <li class="uz"><strong>Telegram serverlari</strong> — hisob, chatlar va media bilan bog'liq hammasi.</li>
@@ -132,7 +149,17 @@ funksiyaga bog'liq:</p>
       (<code>yuzgram-ai-proxy.timurtagaevshorts.workers.dev</code>) xuddi shu Musiqa qidiruvini zaif
       tarmoqda tezroq qaytaradi. Unga keladigan yagona ma'lumut — Musiqa qidiruviga yozgan matningiz;
       Cloudflare odatdagi so'rov loglarini (IP, sana-vaqt) o'zining suiiste'molga qarshi himoyasi uchun
-      saqlaydi. Bizning bazamizda hech narsa saqlanmaydi va bizdan hisob talab qilinmaydi.</li>
+      saqlaydi. O'sha qidiruv haqida bizning bazamizda hech narsa saqlanmaydi va bizdan hisob talab
+      qilinmaydi.</li>
+  <li class="uz"><strong>Bitta anonim Lenta hisoblagichi (biz yuradigan)</strong> — Cloudflare Worker
+      (<code>navogram-lenta.timurtagaevshorts.workers.dev</code>) faqat Lenta kartochkalari necha marta
+      ochilganini, ko'rilganini, reaksiya berganini va obuna bo'linganini jamlaydi — tur bo'yicha va
+      ommaviy kanal nomi bilan. Har bir o'rnatilgan ilova o'z ichida yaratilgan tasodifiy identifikatorni
+      (<code>installation_id</code>) yuboradi; u telefon raqamingizga, hisobingizga, ismingiz yoki
+      kontaktlaringizga bog'lanmagan, bu so'rov bilan hech qanday xabar matni, chat ro'yxati yoki hisob
+      ma'lumoti chiqmaydi. Kanal ro'yxati va ko'radigan postlaringiz Telegram serverlaridan keladi;
+      qoldirgan reaksiyangiz kanalning o'z postidagi haqiqiy Telegram reaksiyasidir. Cloudflare odatdagi
+      so'rov loglarini (IP, sana-vaqt) suiiste'molga qarshi himoya uchun saqlaydi.</li>
 </ul>
 
 <h2 class="uz">3. Xabarlaringizni Telegram ishlaydi</h2>
@@ -153,6 +180,11 @@ ishlovchi dastur, xolos. Biz xabarlaringizni olmaymiz va saqlamaymiz.</p>
       keshlangan audio fayllar ham shu yerda. «Yuklab olish» ni bosganingizda nusxa telefonning
       <code>Music/Navogram</code> ochiq papkasiga ham yoziladi (fayl menejeri va boshqa pleyerlar ko'rsin
       uchun). Bularning hech biri bizga yuborilmaydi.</li>
+  <li class="uz"><strong>Lenta</strong> — tanlangan kanallar ro'yxati va ko'rsatilgan postlar ilovaning
+      telefon ichidagi maxfiy xotirasida keshlanadi. Lenta bo'limi shuningdek bitta tasodifiy
+      <code>installation_id</code> (16 belgili qator) yaratadi — u faqat telefoningizda hosil bo'ladi va
+      anonim hisoblar bilan birga yuboriladi (2-bo'lim), hech qanday hisob yoki raqam bilan bog'lanmaydi.
+      Bu uchun xabar matni, kanal kontenti yoki kontaktlar yuborilmaydi.</li>
   <li class="uz"><strong>Yuklab olingan media</strong> — o'zingiz saqlagan fayllar.</li>
 </ul>
 
@@ -180,8 +212,11 @@ foydalanuvchilardan diagnostika ma'lumoti yig'ilmaydi. Bu o'zgarsa, avval shu sa
 Google Play'dagi "Ma'lumotlar xavfsizligi" deklaratsiyasi yangilanadi.</p>
 
 <h2 class="uz">7. Saqlash muddati va o'chirish</h2>
-<p class="uz">Biz tomonda hech narsa saqlanmagani uchun o'chiradigan ham hech narsa yo'q.
-Ilova telefonida saqlaganlarini olib tashlash uchun hisobdan chiqib, ilovani o'chirib tashlang.
+<p class="uz">Bizning tomonda sizni identifikatsiya qiladigan hech narsa saqlanmaydi.
+Ilova telefonida saqlaganlarini olib tashlash uchun hisobdan chiqib, ilovani o'chirib tashlang —
+<code>installation_id</code> ham o'sha bilan yo'qoladi va Lenta hisoblagichi keyingi hodisalarni siznikiga
+birlashtira olmaydi. O'sha hisoblagichdagi yozuvlar faqat tasodifiy identifikator, hodisa turi va ommaviy
+kanal nomini saqlaydi; xat qilsangiz, ularni <code>installation_id</code> bo'yicha o'chiramiz.
 Telegram serverlaridagi hisob va tarixingizni o'chirish esa Telegramning o'zi orqali
 (<a href="https://telegram.org/faq">telegram.org/faq</a>).</p>
 
