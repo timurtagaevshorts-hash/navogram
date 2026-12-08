@@ -19,7 +19,7 @@
 <body>
 
 <h1>Navogram — Privacy Policy</h1>
-<p class="updated">Last updated: 7 December 2026</p>
+<p class="updated">Last updated: 8 December 2026</p>
 
 <p>Navogram is a free, open-source, unofficial Telegram client for Android. It is maintained by an
 individual developer as a non-commercial project and is <strong>not</strong> affiliated with,
@@ -30,10 +30,22 @@ endorsed by or sponsored by Telegram FZ-LLC.</p>
 Contact: <a href="mailto:tolinjonofficel@gmail.com">tolinjonofficel@gmail.com</a>.
 Source code: <a href="https://github.com/timurtagaevshorts-hash/navogram">github.com/timurtagaevshorts-hash/navogram</a>.</p>
 
-<h2>2. Navogram runs no server of its own</h2>
-<p>The app contains no backend, no account system and no analytics endpoint operated by us.
-It does not create a profile about you, does not sell or share personal data with advertisers,
-and shows no ads.</p>
+<h2>2. The servers the app talks to</h2>
+<p>Navogram has no account system of ours, no analytics endpoint and no advertising SDK. It does not
+create a profile about you, does not sell or share personal data with advertisers, and shows no ads.
+Traffic leaves your phone to three kinds of destination, each of them tied to a feature you use:</p>
+<ul>
+  <li><strong>Telegram's servers</strong> — everything about your account, chats and media.</li>
+  <li><strong>Deezer and YouTube</strong> — the Music tab requests <code>api.deezer.com</code> and
+      <code>www.youtube.com</code> directly from your device for charts, search, artist radio and the
+      audio itself. We do not relay or log what you play; YouTube audio links are bound to your own IP
+      address and are opened by your phone.</li>
+  <li><strong>One search accelerator run by us</strong> — a Cloudflare Worker
+      (<code>yuzgram-ai-proxy.timurtagaevshorts.workers.dev</code>) that returns the same Music search
+      results faster on weak networks. The only data it receives is the text you typed into the Music
+      search box; Cloudflare keeps its standard request logs (IP address, timestamp) for abuse
+      protection. Nothing is stored in a database of ours, and no feature needs an account with us.</li>
+</ul>
 
 <h2>3. Your messages are handled by Telegram</h2>
 <p>You sign in with your own phone number and your chats, contacts, media and account settings are
@@ -48,17 +60,24 @@ to those servers. We neither receive nor store your messages.</p>
       the encrypted local database only.</li>
   <li><strong>Edit history and saved deleted messages</strong> — written to the local database on your device.
       They are never uploaded anywhere, not to us and not to Telegram.</li>
-  <li><strong>The music list</strong> — built by reading the audio files on your phone through the system media
-      library. The list, the cover art and the playback position stay on the device.</li>
+  <li><strong>Music</strong> — the phrases you search in the Music tab, the resulting track list, cover
+      art, your queue and the playback position are kept in the app's private storage on your device, as
+      are the audio files the app caches for offline listening. If you press save/download, a copy is
+      also written into your phone's public <code>Music/Navogram</code> folder so other players and a file
+      manager can see it. None of this is uploaded to us.</li>
   <li><strong>Downloaded media</strong> — files you choose to save.</li>
 </ul>
 
 <h2>5. Permissions and why they are asked for</h2>
 <ul>
   <li><strong>Contacts</strong> — to show your phone book inside Telegram, if you enable contact syncing.</li>
-  <li><strong>Music and audio files / storage</strong> — to list and play the audio files you already own.</li>
+  <li><strong>Music and audio files / storage</strong> — to keep the songs you ask the app to save and to
+      write your exported copies into the phone's Music folder.</li>
   <li><strong>Camera, microphone</strong> — for photo messages, video notes and calls.</li>
   <li><strong>Notifications</strong> — so new messages can reach you.</li>
+  <li><strong>Foreground service</strong> — music playback, message and file syncing, live-location sharing
+      and calls keep working while the app is in the background. Each of them always shows a persistent,
+      visible notification that you can open or stop from.</li>
   <li><strong>Location</strong> — only used if you explicitly send a location message or enable a nearby-people feature.</li>
 </ul>
 <p>Each permission is requested at the moment the matching feature is first used, and can be revoked in
@@ -87,7 +106,7 @@ that introduces it.</p>
 <hr>
 
 <h1 class="uz">Navogram — Maxfiylik siyosati</h1>
-<p class="updated">Oxirgi yangilanish: 7-dekabr 2026</p>
+<p class="updated">Oxirgi yangilanish: 8-dekabr 2026</p>
 
 <p class="uz">Navogram — Android uchun bepul, ochiq kodli, norasmiy Telegram mijozidir. U individual
 dasturchi tomonidan tujaro-notijorat loyiha sifatida yuritiladi va Telegram FZ-LLC bilan bog'liq emas.</p>
@@ -97,9 +116,24 @@ dasturchi tomonidan tujaro-notijorat loyiha sifatida yuritiladi va Telegram FZ-L
 <a href="mailto:tolinjonofficel@gmail.com">tolinjonofficel@gmail.com</a>.
 Manba kodi: <a href="https://github.com/timurtagaevshorts-hash/navogram">github.com/timurtagaevshorts-hash/navogram</a>.</p>
 
-<h2 class="uz">2. Navogramning o'z serveri yo'q</h2>
-<p class="uz">Ilovada biz yuradigan backend, hisob tizimi yoki statistika yig'adigan kanal yo'q.
-Siz haqingizda profil tuzilmaydi, ma'lumotlar reklamacilarga sotilmaydi va ilovada reklama yo'q.</p>
+<h2 class="uz">2. Ilova qaysi serverlarga ulanadi</h2>
+<p class="uz">Ilovada bizning alohida hisob tizimimiz, statistika yig'adigan kanalimiz yoki reklama
+SDK'imiz yo'q. Siz haqingizda profil tuzilmaydi, ma'lumotlar reklamacilarga sotilmaydi va ilovada
+reklama yo'q. Trafik telefoningizdan uch turdagi manzilga chiqadi — har biri siz ishlatadigan
+funksiyaga bog'liq:</p>
+<ul>
+  <li class="uz"><strong>Telegram serverlari</strong> — hisob, chatlar va media bilan bog'liq hammasi.</li>
+  <li class="uz"><strong>Deezer va YouTube</strong> — Musiqa bo'limi chart, qidiruv, "artist radiosini"
+      va audio o'zini telefoningizdan bevosita <code>api.deezer.com</code> va
+      <code>www.youtube.com</code> so'rovlaridan oladi. Biz nima eshitayotganingizni uzatmaymiz va
+      qayd etmaymiz; YouTube audio havolalari sizning IP manzilingizga bog'langan va telefoningiz
+      ochadi.</li>
+  <li class="uz"><strong>Bitta qidiruv tezlashtirgichi (biz yuradigan)</strong> — Cloudflare Worker
+      (<code>yuzgram-ai-proxy.timurtagaevshorts.workers.dev</code>) xuddi shu Musiqa qidiruvini zaif
+      tarmoqda tezroq qaytaradi. Unga keladigan yagona ma'lumut — Musiqa qidiruviga yozgan matningiz;
+      Cloudflare odatdagi so'rov loglarini (IP, sana-vaqt) o'zining suiiste'molga qarshi himoyasi uchun
+      saqlaydi. Bizning bazamizda hech narsa saqlanmaydi va bizdan hisob talab qilinmaydi.</li>
+</ul>
 
 <h2 class="uz">3. Xabarlaringizni Telegram ishlaydi</h2>
 <p class="uz">Siz o'z telefon raqamingiz bilan kirasiz; chatlar, kontaktlar, media va hisob sozlamalaringiz
@@ -114,8 +148,11 @@ ishlovchi dastur, xolos. Biz xabarlaringizni olmaymiz va saqlamaymiz.</p>
       faqat lokal belgilar va shifrlangan lokal baza.</li>
   <li class="uz"><strong>Tahrirlar tarixi va saqlab qolingan o'chirilgan xabarlar</strong> — telefonning lokal
       bazasiga yoziladi. Hech qayerga, jumladan bizga ham, Telegramga ham yuborilmaydi.</li>
-  <li class="uz"><strong>Musiqa ro'yxati</strong> — telefon xotirasidagi audio fayllar tizim media kutubxonasidan
-      o'qib tuziladi. Ro'yxat, muqova va ijro joyi telefonda qoladi.</li>
+  <li class="uz"><strong>Musiqa</strong> — Musiqa bo'limida qidirgan matningiz, chiqqan ro'yxat, muqovalar,
+      navbat va ijro joyi ilovaning telefon ichidagi maxsus xotirasida saqlanadi; oflayn tinglash uchun
+      keshlangan audio fayllar ham shu yerda. «Yuklab olish» ni bosganingizda nusxa telefonning
+      <code>Music/Navogram</code> ochiq papkasiga ham yoziladi (fayl menejeri va boshqa pleyerlar ko'rsin
+      uchun). Bularning hech biri bizga yuborilmaydi.</li>
   <li class="uz"><strong>Yuklab olingan media</strong> — o'zingiz saqlagan fayllar.</li>
 </ul>
 
@@ -123,10 +160,13 @@ ishlovchi dastur, xolos. Biz xabarlaringizni olmaymiz va saqlamaymiz.</p>
 <ul>
   <li class="uz"><strong>Kontaktlar</strong> — telefon daftarchangizni Telegram ichida ko'rsatish uchun
       (agarda kontakt sinxronizatsiyasini yoqsaniz).</li>
-  <li class="uz"><strong>Musiqa va audio fayllar / xotira</strong> — o'zingizdagi audio fayllarni ro'yxatga olish
-      va chizish uchun.</li>
+  <li class="uz"><strong>Musiqa va audio fayllar / xotira</strong> — saqlashni so'ragan qo'shiqlaringizni
+      saqlash va ularni keyinroq oflayn eshitish uchun.</li>
   <li class="uz"><strong>Kamera va mikrofon</strong> — foto xabarlar, video notalar va qo'ng'iroqlar uchun.</li>
   <li class="uz"><strong>Bildirishnomalar</strong> — yangi xabarlar sizga yetib borishi uchun.</li>
+  <li class="uz"><strong>Foreground service (fon xizmati)</strong> — musiqa ijrosi, xabar va fayl
+      sinxronizatsiyasi, jonli joylashuv ulashish hamda qo'ng'iroqlar ilova orqada turganda ham ishlashi
+      uchun. Har biri doim ko'rinadigan bildirishnoma bilan ishlaydi — o'sha yerdan to'xtatish mumkin.</li>
   <li class="uz"><strong>Joylashuv</strong> — faqat o'zingiz joylashuv yuborsangiz ishlatiladi.</li>
 </ul>
 <p class="uz">Har bir ruxsat tegishli funksiya birinchi marta ishlatilganda so'raladi va Android
