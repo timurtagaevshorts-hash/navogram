@@ -32,28 +32,59 @@ Source code: <a href="https://github.com/timurtagaevshorts-hash/navogram">github
 
 <h2>2. The servers the app talks to</h2>
 <p>Navogram has no account system of ours and no advertising SDK. It does not
-create a profile about you, does not sell or share personal data with advertisers, and shows no ads.
-Traffic leaves your phone to four kinds of destination, each of them tied to a feature you use:</p>
+sell or share personal data with advertisers, and shows no ads.
+Traffic leaves your phone to the destinations below, each of them tied to a feature you use:</p>
 <ul>
   <li><strong>Telegram's servers</strong> — everything about your account, chats and media.</li>
-  <li><strong>Deezer and YouTube</strong> — the Music tab requests <code>api.deezer.com</code> and
+  <li><strong>Deezer and YouTube (Music tab)</strong> — the Music tab requests <code>api.deezer.com</code> and
       <code>www.youtube.com</code> directly from your device for charts, search, artist radio and the
       audio itself. We do not relay or log what you play; YouTube audio links are bound to your own IP
       address and are opened by your phone.</li>
+  <li><strong>YouTube (Video tab)</strong> — the Video tab sends the text you type in its search box to
+      <code>www.youtube.com</code>, reads the public RSS feed of the channels in its strip from the same
+      host, and when the tab opens it also sends two ready-made queries (the word <code>O'zbekiston</code>)
+      with a hard-coded country code <code>UZ</code> so the list can be ranked by what is popular in
+      Uzbekistan — that code is fixed in the app, your GPS position is never read and no location
+      permission is used. Thumbnails load from <code>i.ytimg.com</code> and the video and audio play
+      directly from YouTube's <code>*.googlevideo.com</code> servers. All of it comes from your device
+      with your own IP address; we do not relay, store or log what you search for or watch, and the Video
+      tab does not go through the Music search accelerator described below.</li>
+  <li><strong>Audio books (Settings → Audio books)</strong> — this screen opens
+      <code>mutolaa.com</code> inside the app with the system WebView. The page and everything it
+      loads (its own scripts, cover images, audio files) are requested from your phone with your
+      own IP address, so that site sees which book you open, exactly as in a browser. We do not
+      receive, store or forward what you listen to; the catalogue belongs to mutolaa.com and we
+      neither host it nor select it.</li>
   <li><strong>One search accelerator run by us</strong> — a Cloudflare Worker
       (<code>yuzgram-ai-proxy.timurtagaevshorts.workers.dev</code>) that returns the same Music search
       results faster on weak networks. The only data it receives is the text you typed into the Music
       search box; Cloudflare keeps its standard request logs (IP address, timestamp) for abuse
       protection. Nothing about that search is stored in a database of ours, and no feature needs an
       account with us.</li>
-  <li><strong>One anonymous Lenta counter run by us</strong> — a Cloudflare Worker
-      (<code>navogram-lenta.timurtagaevshorts.workers.dev</code>) that adds up only how often Lenta cards
-      were opened, viewed, reacted to and joined, grouped by public channel name. Each installation sends
-      a random 16-character identifier generated inside the app (<code>installation_id</code>); it is not
-      derived from and not linked to your phone number, account, name or contacts, and no message text,
-      chat list or account data is sent with it. The channel list and the posts themselves arrive through
-      Telegram's servers, and a reaction you leave is a real Telegram reaction on the channel's own post.
-      Cloudflare keeps its standard request logs (IP address, timestamp) for abuse protection.</li>
+  <li><strong>One usage count run by us (the only thing we store about you)</strong> — while the app is
+      <em>in the foreground</em> it posts one small request about every 45 seconds to
+      <code>us-central1-kinotop-f0c3e.cloudfunctions.net/navogramHeartbeat</code> (Google Cloud
+      Functions + Firestore, the same project that runs YuzGram). The request carries five items: your
+      Telegram account number, a random installation code the app made on its first run, the app version,
+      the phone make and model, and the interface language. No messages, no contacts, no chat list, no
+      location, no browsing history — and no request at all while the app is closed or in the background.
+      We keep one row per account so we can count how many people use Navogram, how many are online right
+      now and how many opened it today. Those figures stay aggregate: an account number, a device or an
+      individual is never published anywhere, and there is no page that lists who uses the app.
+      <strong>Ghost mode</strong> in the app stops
+      these requests entirely; after that the record stops being refreshed and drops out of the
+      "online now" figure within about two minutes. Write to the address in section 1 and we delete the row.</li>
+  <li><strong>Profile status — the short word in front of a name</strong> — while this feature is on (it
+      is on by default; you can switch it off under <em>Settings → Status</em>), the app obtains a short
+      Firebase session from a token made from your Telegram account number and then reads or writes
+      <strong>two fields</strong> — the status text and its colour — in one document of the
+      <code>comment_profiles</code> collection of the Firestore
+      database <code>kinotop-f0c3e</code> (Google Cloud, the project that also runs YuzGram). The document
+      is named <code>tg_&lt;your Telegram account number&gt;</code> and holds nothing else: no phone number,
+      no name, no contacts, no chats. The status you set is <strong>public by design</strong> — anyone using
+      this app or YuzGram can see it, because both read the same document. Switching the feature off stops
+      every status request; a status you already set stays until you clear it with <em>Clear status</em> or
+      ask us at the address in section 1.</li>
 </ul>
 
 <h2>3. Your messages are handled by Telegram</h2>
@@ -74,12 +105,21 @@ to those servers. We neither receive nor store your messages.</p>
       are the audio files the app caches for offline listening. If you press save/download, a copy is
       also written into your phone's public <code>Music/Navogram</code> folder so other players and a file
       manager can see it. None of this is uploaded to us.</li>
-  <li><strong>Lenta</strong> — the curated channel list and the posts already shown are cached in the
-      app's private storage on your device. The Lenta tab also generates one random installation
-      identifier (<code>installation_id</code>, a 16-character string) that is created and kept only on
-      your phone; it is sent with anonymous usage counts (see section 2) so that the totals are not
-      attributed to any account. No post text, channel content or contact data is uploaded for this.</li>
+  <li><strong>Video</strong> — the channel strip and the "popular in Uzbekistan" list (video titles,
+      thumbnails, view counts) are cached in the app's private storage — about 45 minutes for the
+      channels and about 12 hours for the popular list — so the tab opens without network on a weak
+      connection; search and "similar videos" results are held in memory only. Videos are streamed, not
+      saved: nothing from the Video tab is written to a public folder and nothing is uploaded to us.</li>
+  <li><strong>Audio books</strong> — the WebView keeps the page's cache and the site's own
+      cookies in the app's private folder on your phone, so a page you opened loads again faster.
+      Clearing the app's data or uninstalling it deletes them; nothing from that folder reaches us.</li>
   <li><strong>Downloaded media</strong> — files you choose to save.</li>
+  <li><strong>Profile status</strong> — the statuses of the people in your chat list are cached in the app's
+      private storage (about 1200 accounts at most, for up to 7 days) so the list never waits for the
+      network. Clearing the app's data removes that cache.</li>
+  <li><strong>Usage count</strong> — only the random installation code used by the heartbeat in section 2. It is
+      made by the app itself, is not your Android ID, phone number or account name, and a new one is created
+      if you clear the app's data.</li>
 </ul>
 
 <h2>5. Permissions and why they are asked for</h2>
@@ -99,17 +139,20 @@ Android settings at any time.</p>
 
 <h2>6. Diagnostics and crash reporting</h2>
 <p>The code base contains Google Firebase libraries (Crashlytics, Remote Config). In the builds published
-through Google Play at the time of writing, the app is <strong>not linked to any Firebase project</strong>,
-so those libraries cannot upload crash reports, logs or configuration requests; no diagnostic data is
-collected from users. If this changes, this page will be updated first and the Google Play "Data safety"
-declaration will be updated to match.</p>
+through Google Play at the time of writing, the app is <strong>not linked to any Firebase project for crash
+reporting or configuration</strong>, so those libraries upload nothing: no crash report, no log and no
+configuration request leaves the device, and no diagnostic data is collected from users. The one thing the
+app does send to Google is the profile status described in section 2 — plain HTTPS requests carrying the two
+status fields of one document, made by the app itself rather than by those libraries. If this changes, this
+page will be updated first and the Google Play "Data safety" declaration will be updated to match.</p>
 
 <h2>7. Retention and deletion</h2>
 <p>We hold nothing that identifies you on our side. To remove what the app keeps on your
-phone: log out and uninstall the app, which deletes its private storage — the
-<code>installation_id</code> with it, so the Lenta counter can no longer group your earlier events.
-Rows behind that counter hold only a random identifier, an event type and a public channel name; mail us
-and we delete them by <code>installation_id</code>. To remove your account and the
+phone: log out and uninstall the app, which deletes its private storage — settings, the local
+databases, the cached songs and the Video tab's short-lived channel cache all go with it. Files you
+asked the app to save into a public folder (messages media, <code>Music/Navogram</code>) are ordinary
+files on your phone: delete them there or with a file manager. Nothing you listen to or watch is
+stored on a server of ours, so there is nothing for us to delete there. To remove your account and the
 message history stored by Telegram, use Telegram's own account deletion
 (<a href="https://telegram.org/faq">telegram.org/faq</a>).</p>
 
@@ -135,31 +178,63 @@ Manba kodi: <a href="https://github.com/timurtagaevshorts-hash/navogram">github.
 
 <h2 class="uz">2. Ilova qaysi serverlarga ulanadi</h2>
 <p class="uz">Ilovada bizning alohida hisob tizimimiz yoki reklama
-SDK'imiz yo'q. Siz haqingizda profil tuzilmaydi, ma'lumotlar reklamacilarga sotilmaydi va ilovada
-reklama yo'q. Trafik telefoningizdan to'rt turdagi manzilga chiqadi — har biri siz ishlatadigan
+SDK'imiz yo'q. Ma'lumotlaringiz reklamacilarga sotilmaydi va ilovada reklama yo'q.
+Trafik telefoningizdan quyidagi manzillarga chiqadi — har biri siz ishlatadigan
 funksiyaga bog'liq:</p>
 <ul>
   <li class="uz"><strong>Telegram serverlari</strong> — hisob, chatlar va media bilan bog'liq hammasi.</li>
-  <li class="uz"><strong>Deezer va YouTube</strong> — Musiqa bo'limi chart, qidiruv, "artist radiosini"
-      va audio o'zini telefoningizdan bevosita <code>api.deezer.com</code> va
+  <li class="uz"><strong>Deezer va YouTube (Musiqa bo'limi)</strong> — Musiqa bo'limi chart, qidiruv,
+      "artist radiosini" va audio o'zini telefoningizdan bevosita <code>api.deezer.com</code> va
       <code>www.youtube.com</code> so'rovlaridan oladi. Biz nima eshitayotganingizni uzatmaymiz va
       qayd etmaymiz; YouTube audio havolalari sizning IP manzilingizga bog'langan va telefoningiz
       ochadi.</li>
+  <li class="uz"><strong>YouTube (Video bo'limi)</strong> — Video bo'limi qidiruv oynasiga yozgan
+      matningizni <code>www.youtube.com</code>ga jo'natadi, tasmadagi kanallarning ommaviy RSS tasmasini
+      shu bir xil saytdan oladi va bo'lim ochilganda O'zbekiston bo'yicha mashxurlarni saralash uchun
+      tayyor <code>O'zbekiston</code> so'zi bilan ikkita so'rov yuboradi (mamlakat kodi <code>UZ</code> —
+      bu GPS emas, joylashuv ruxati umuman ishlatilmaydi). Muqovalar <code>i.ytimg.com</code>dan
+      yuklanadi, video va ovoz esa YouTube'ning <code>*.googlevideo.com</code> serverlaridan bevosita
+      ijro etiladi. Barcha so'rovlar sizning telefoningizdan va sizning IP manzilingiz bilan chiqadi;
+      biz nima qidirayotganingiz yoki ko'rayotganingizni uzatmaymiz, saqlamaymiz va qayd etmaymiz.
+      Video bo'limi quyidagi Musiqa tezlashtirgichidan foydalanmaydi.</li>
+  <li class="uz"><strong>Audio kitoblar (Sozlamalar → Audio kitoblar)</strong> — bu sahifa
+      <code>mutolaa.com</code>ni ilovaning ichida, tizim WebView’i orqali ochadi. Sahifa va uning
+      barcha resurslari (skriptlari, muqovalari, audio fayllari) telefoningizdan va sizning IP
+      manzilingiz bilan so’raladi, shuning uchun o’sha sayt qaysi kitobni ochganingizni ko’radi —
+      xuddi brauzerdagidek. Biz nimani tinglayotganingizni olmaymiz, saqlamaymiz va uzatmaymiz;
+      katalog mutolaa.comga tegishli — biz uni host qilmaymiz va saralamaymiz.</li>
   <li class="uz"><strong>Bitta qidiruv tezlashtirgichi (biz yuradigan)</strong> — Cloudflare Worker
       (<code>yuzgram-ai-proxy.timurtagaevshorts.workers.dev</code>) xuddi shu Musiqa qidiruvini zaif
       tarmoqda tezroq qaytaradi. Unga keladigan yagona ma'lumut — Musiqa qidiruviga yozgan matningiz;
       Cloudflare odatdagi so'rov loglarini (IP, sana-vaqt) o'zining suiiste'molga qarshi himoyasi uchun
       saqlaydi. O'sha qidiruv haqida bizning bazamizda hech narsa saqlanmaydi va bizdan hisob talab
       qilinmaydi.</li>
-  <li class="uz"><strong>Bitta anonim Lenta hisoblagichi (biz yuradigan)</strong> — Cloudflare Worker
-      (<code>navogram-lenta.timurtagaevshorts.workers.dev</code>) faqat Lenta kartochkalari necha marta
-      ochilganini, ko'rilganini, reaksiya berganini va obuna bo'linganini jamlaydi — tur bo'yicha va
-      ommaviy kanal nomi bilan. Har bir o'rnatilgan ilova o'z ichida yaratilgan tasodifiy identifikatorni
-      (<code>installation_id</code>) yuboradi; u telefon raqamingizga, hisobingizga, ismingiz yoki
-      kontaktlaringizga bog'lanmagan, bu so'rov bilan hech qanday xabar matni, chat ro'yxati yoki hisob
-      ma'lumoti chiqmaydi. Kanal ro'yxati va ko'radigan postlaringiz Telegram serverlaridan keladi;
-      qoldirgan reaksiyangiz kanalning o'z postidagi haqiqiy Telegram reaksiyasidir. Cloudflare odatdagi
-      so'rov loglarini (IP, sana-vaqt) suiiste'molga qarshi himoya uchun saqlaydi.</li>
+  <li class="uz"><strong>Bitta foydalanish hisobi (biz saqlaydigan yagona narsa)</strong> — ilova
+      <em>old planda</em> turganda taxminan har 45 sekundda bitta kichik so'rov yuboradi:
+      <code>us-central1-kinotop-f0c3e.cloudfunctions.net/navogramHeartbeat</code> (Google Cloud
+      Functions + Firestore, YuzGram ishlaydigan bir xil loyiha). So'rovda besh narsa bor: Telegram
+      raqamingiz (hisob identifikatoringiz), ilova birinchi ishga tushganda o'zi yaratgan tasodifiy
+      kod, ilova versiyasi, telefonning modeli va interfeys tili. Xabarlar, kontaktlar, chat ro'yxati,
+      joylashuv yoki ko'rganingiz — umuman yuborilmaydi. Ilova yopiq yoki orqada turganda bunday so'rov
+      umuman bo'lmaydi. Biz har hisob uchun bitta yozuv saqlaymiz — shunda Navogramdan nechta kishi
+      foydalanayotgani, hozir nechta ekanligi va bugun nechta kirgani sanaladi. Bu sonlar faqat JAMI
+      ko'rinishida qoladi: hisob raqami, model yoki alohida kishi hech qayerda ko'rsatilmaydi va kim
+      ishlatishini ro'yxat qilib chiqaradigan ochiq sahifa yo'q.
+      <strong>Sharpa rejimi</strong> yoqilsa bunday so'rovlar butunlay to'xtaydi; yozuv yangilanmay
+      qoladi va «hozir online» ro'yxatidan taxminan 2 daqiqada chiqadi. 1-bo'limdagi manzilga yozsangiz,
+      yozuvingiz o'chiriladi.</li>
+  <li class="uz"><strong>Profil holati — ism oldidagi qisqa yozuv</strong> — funksiya yoqilgan bo'lsa
+      (standart holatda u yoqilgan; <em>Sozlamalar → Holat</em> bo'limidan o'chirish mumkin) ilova
+      Telegram hisob raqamingizdan yasalgan token orqali qisqa muddatli Firebase sessiyasini oladi va
+      <code>kinotop-f0c3e</code> Firestore bazasidagi (Google Cloud; YuzGram ham shu loyihadan
+      foydalanadi) <code>comment_profiles</code> kolleksiyasidagi bitta hujjatning
+      <strong>faqat ikki maydonini</strong> o'qiydi yoki yozadi: holat
+      matni va uning rangi. Hujjat nomi <code>tg_&lt;Telegram hisob raqamingiz&gt;</code>, ichida
+      boshqa hech narsa yo'q — telefon raqami, ism, kontaktlar yoki chatlar yo'q. Qo'yilgan holat
+      <strong>ochiq</strong>: uni shu ilova va YuzGram foydalanuvchilari ko'radi, chunki ikkalasi ham
+      o'sha hujjatni o'qiydi. Funksiyani o'chirsangiz holat bo'yicha birorta so'rov bormaydi; avval
+      qo'yilgan yozuv esa <em>Holatni o'chirish</em> tugmasi bilan tozalanmaguncha yoki 1-bo'limdagi
+      manzilga yozilmaguncha qoladi.</li>
 </ul>
 
 <h2 class="uz">3. Xabarlaringizni Telegram ishlaydi</h2>
@@ -180,12 +255,23 @@ ishlovchi dastur, xolos. Biz xabarlaringizni olmaymiz va saqlamaymiz.</p>
       keshlangan audio fayllar ham shu yerda. «Yuklab olish» ni bosganingizda nusxa telefonning
       <code>Music/Navogram</code> ochiq papkasiga ham yoziladi (fayl menejeri va boshqa pleyerlar ko'rsin
       uchun). Bularning hech biri bizga yuborilmaydi.</li>
-  <li class="uz"><strong>Lenta</strong> — tanlangan kanallar ro'yxati va ko'rsatilgan postlar ilovaning
-      telefon ichidagi maxfiy xotirasida keshlanadi. Lenta bo'limi shuningdek bitta tasodifiy
-      <code>installation_id</code> (16 belgili qator) yaratadi — u faqat telefoningizda hosil bo'ladi va
-      anonim hisoblar bilan birga yuboriladi (2-bo'lim), hech qanday hisob yoki raqam bilan bog'lanmaydi.
-      Bu uchun xabar matni, kanal kontenti yoki kontaktlar yuborilmaydi.</li>
+  <li class="uz"><strong>Video</strong> — kanal tasmasi va «O'zbekistonda mashxur» ro'yxati (video
+      nomlari, muqovalar, ko'rish sonlari) ilovaning telefon ichidagi maxfiy xotirasida saqlanadi:
+      kanallar taxminan 45 daqiqa, mashxurlar taxminan 12 soat, shunda zaif taroqda bo'lim tarmoqsiz
+      ham bo'sh chiqmaydi; qidiruv va «o'xshash videolar» natijalari faqat tezkor xotirada turadi.
+      Video yuklab olinmaydi, oqim ko'rinishida ijro etiladi: ochiq papkalarga hech narsa yozilmaydi va
+      bizga hech narsa yuborilmaydi.</li>
+  <li class="uz"><strong>Audio kitoblar</strong> — WebView sahifaning keshini va o’sha saytning
+      cookie fayllarini telefondagi ilovaning yopiq papkasida saqlaydi, shunda ochilgan sahifa
+      keyin tezroq keladi. Ilova ma'lumotlarini tozalash yoki o'chirish ularni ham yo'q qiladi;
+      o'sha papkadan bizga hech narsa bormaydi.</li>
   <li class="uz"><strong>Yuklab olingan media</strong> — o'zingiz saqlagan fayllar.</li>
+  <li class="uz"><strong>Profil holati</strong> — chat ro'yxatingizdagi kishilarning holatlari
+      ilovaning telefon ichidagi maxfiy xotirasida saqlanadi (ko'pi bilan 1200 akkaunt, 7 kungacha),
+      shunda ro'yxat tarmoqni kutib qolmaydi. Ilova ma'lumotlarini tozalash shu keshni ham o'chiradi.</li>
+  <li class="uz"><strong>Foydalanish hisobi</strong> — 2-bo'limdagi urish ishlatsa kerak bo'ladigan
+      tasodifiy kodning o'zi. Uni ilova o'zi yaratadi; bu Android ID, telefon raqami yoki ism emas,
+      ilova ma'lumotlari tozarlansa yangi kod paydo bo'ladi.</li>
 </ul>
 
 <h2 class="uz">5. Ruxsatlar va ularning maqsadi</h2>
@@ -206,17 +292,21 @@ sozlamalaridan istalgan vaqtda bekor qilinadi.</p>
 
 <h2 class="uz">6. Diagnostika va xatolar haqidagi hisobotlar</h2>
 <p class="uz">Kod bazasida Google Firebase kutubxonalari (Crashlytics, Remote Config) bor.
-Hozir Google Play'da chiqarilgan yig'ilmalarda ilova <strong>hech qanday Firebase loyihasiga ulangan emas</strong>,
-shu sababli bu kutubxonalar xato hisoboti, log yoki konfiguratsiya so'rovini yubora olmaydi —
-foydalanuvchilardan diagnostika ma'lumoti yig'ilmaydi. Bu o'zgarsa, avval shu sahifa, so'ng
+Hozir Google Play'da chiqarilgan yig'ilmalarda ilova <strong>xato hisoboti yoki konfiguratsiya uchun
+hech qanday Firebase loyihasiga ulangan emas</strong>, shu sababli bu kutubxonalar hech narsa yubora
+olmaydi — telefondan xato hisoboti, log yoki konfiguratsiya so'rowi chiqmaydi va foydalanuvchilardan
+diagnostika ma'lumoti yig'ilmaydi. Ilovaning o'zi Google'ga yuboradigan yagona ma'lumot — 2-bo'limda
+ta'riflangan profil holati: bitta hujjatning ikkita holat maydonini tashiydigan oddiy HTTPS so'rovlari.
+Buni o'sha kutubxonalar emas, ilovaning o'zi qiladi. Bu o'zgarsa, avval shu sahifa, so'ng
 Google Play'dagi "Ma'lumotlar xavfsizligi" deklaratsiyasi yangilanadi.</p>
 
 <h2 class="uz">7. Saqlash muddati va o'chirish</h2>
 <p class="uz">Bizning tomonda sizni identifikatsiya qiladigan hech narsa saqlanmaydi.
 Ilova telefonida saqlaganlarini olib tashlash uchun hisobdan chiqib, ilovani o'chirib tashlang —
-<code>installation_id</code> ham o'sha bilan yo'qoladi va Lenta hisoblagichi keyingi hodisalarni siznikiga
-birlashtira olmaydi. O'sha hisoblagichdagi yozuvlar faqat tasodifiy identifikator, hodisa turi va ommaviy
-kanal nomini saqlaydi; xat qilsangiz, ularni <code>installation_id</code> bo'yicha o'chiramiz.
+sozlamalar, lokal bazalar, keshlangan qo'shiqlar va Video bo'limining qisqa muddatli kanal keshi ham
+shu bilan yo'qoladi. O'zingiz saqlashni so'ragan fayllar (media, <code>Music/Navogram</code>) telefoningizdagi
+oddiy fayllardir — ularni o'sha yerdan yoki fayl menejer bilan o'chirasiz. Nima tinglaganingiz yoki
+ko'rganingiz bizning serverda saqlanmaydi, shuning uchun o'chiradigan yozuv ham yo'q.
 Telegram serverlaridagi hisob va tarixingizni o'chirish esa Telegramning o'zi orqali
 (<a href="https://telegram.org/faq">telegram.org/faq</a>).</p>
 
