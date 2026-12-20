@@ -19,7 +19,7 @@
 <body>
 
 <h1>Navogram — Privacy Policy</h1>
-<p class="updated">Last updated: 10 December 2026</p>
+<p class="updated">Last updated: 18 December 2026</p>
 
 <p>Navogram is a free, open-source, unofficial Telegram client for Android. It is maintained by an
 individual developer and is <strong>not</strong> affiliated with,
@@ -32,7 +32,12 @@ Source code: <a href="https://github.com/timurtagaevshorts-hash/navogram">github
 
 <h2>2. The servers the app talks to</h2>
 <p>Navogram has no account system of ours and no advertising SDK. It does not
-sell or share personal data with advertisers, and shows no ads.
+sell or share personal data with advertisers and embeds no ad network. The only
+promotional content the app can display is a single banner that we place
+ourselves from our own admin panel; it appears as the first row of the chat list,
+opens inside the app, and the app sends it nothing about you (it reads only the
+public Firestore collection <code>ad_banners</code> of project
+<code>kinotop-f0c3e</code>).
 Traffic leaves your phone to the destinations below, each of them tied to a feature you use:</p>
 <ul>
   <li><strong>Telegram's servers</strong> — everything about your account, chats and media.</li>
@@ -115,7 +120,13 @@ to those servers. We neither receive nor store your messages.</p>
   <li><strong>Audio books</strong> — the WebView keeps the page's cache and the site's own
       cookies in the app's private folder on your phone, so a page you opened loads again faster.
       Clearing the app's data or uninstalling it deletes them; nothing from that folder reaches us.</li>
-  <li><strong>Downloaded media</strong> — files you choose to save.</li>
+  <li><strong>Downloaded media</strong> — files you choose to save, plus, only if you turn it on, the
+      one-time media saving feature (Settings): it keeps a copy of view-once photos, videos and voice
+      messages you receive. Those copies are written to <em>public</em> folders on your phone
+      (<code>Pictures/Navogram</code>, <code>Movies/Navogram</code>, <code>Music/Navogram</code>,
+      <code>Documents/Navogram</code>) so the gallery, a music player or a file manager can open them —
+      which also means other apps on the phone can read them. The setting is off by default, nothing in it
+      is uploaded to us, and Settings has a row that deletes the saved recordings again.</li>
   <li><strong>Profile status</strong> — the statuses of the people in your chat list are cached in the app's
       private storage (about 1200 accounts at most, for up to 7 days) so the list never waits for the
       network. Clearing the app's data removes that cache.</li>
@@ -149,11 +160,12 @@ status fields of one document, made by the app itself rather than by those libra
 page will be updated first and the Google Play "Data safety" declaration will be updated to match.</p>
 
 <h2>7. Navogram Premium subscription and payments</h2>
-<p>Navogram is free. <strong>Navogram Premium</strong> is an optional monthly subscription that unlocks three
-features of the app: full video playback in the Video tab, a custom profile status shown before your name, and
-protection from messages sent by strangers.</p>
+<p>Navogram is free. <strong>Navogram Premium</strong> is an optional monthly subscription that unlocks five
+features of the app: full video playback in the Video tab, playback with the screen locked, a custom profile status
+shown before your name, protection from messages sent by strangers, and hand-gesture effects drawn into the round
+videos you record.</p>
 <ul>
-  <li><strong>Price:</strong> 5,000 UZS per month. The price Google Play shows you at checkout is the one that applies.</li>
+  <li><strong>Price:</strong> 15,000 UZS per month. The price Google Play shows you at checkout is the one that applies.</li>
   <li><strong>Payment:</strong> charged to your Google Play account at confirmation of purchase.</li>
   <li><strong>Auto-renewal:</strong> the subscription renews every month until you cancel it, and Google Play
       charges it within 24 hours before the end of the current period.</li>
@@ -188,7 +200,7 @@ that introduces it.</p>
 <hr>
 
 <h1 class="uz">Navogram — Maxfiylik siyosati</h1>
-<p class="updated">Oxirgi yangilanish: 10-dekabr 2026</p>
+<p class="updated">Oxirgi yangilanish: 18-dekabr 2026</p>
 
 <p class="uz">Navogram — Android uchun bepul, ochiq kodli, norasmiy Telegram mijozidir. U individual
 dasturchi tomonidan yuritiladi va Telegram FZ-LLC bilan bog'liq emas.</p>
@@ -200,7 +212,12 @@ Manba kodi: <a href="https://github.com/timurtagaevshorts-hash/navogram">github.
 
 <h2 class="uz">2. Ilova qaysi serverlarga ulanadi</h2>
 <p class="uz">Ilovada bizning alohida hisob tizimimiz yoki reklama
-SDK'imiz yo'q. Ma'lumotlaringiz reklamacilarga sotilmaydi va ilovada reklama yo'q.
+SDK'imiz yo'q. Ma'lumotlaringiz reklamacilarga sotilmaydi va ilovada uchinchi
+tomon reklama tarmog'i ishlamaydi. Ilova ko'rsatishi mumkin bo'lgan yagona e'lon —
+o'z admin panelimizdan o'zimiz qo'yadigan bitta banner: u chatlar ro'yxatining
+birinchi qatori bo'lib chiqadi, ilovaning ichida ochiladi va unga siz haqingizda
+hech narsa yuborilmaydi (ilova faqat <code>kinotop-f0c3e</code> loyihasidagi
+ochiq <code>ad_banners</code> kolleksiyasini o'qiydi).
 Trafik telefoningizdan quyidagi manzillarga chiqadi — har biri siz ishlatadigan
 funksiyaga bog'liq:</p>
 <ul>
@@ -289,7 +306,14 @@ ishlovchi dastur, xolos. Biz xabarlaringizni olmaymiz va saqlamaymiz.</p>
       cookie fayllarini telefondagi ilovaning yopiq papkasida saqlaydi, shunda ochilgan sahifa
       keyin tezroq keladi. Ilova ma'lumotlarini tozalash yoki o'chirish ularni ham yo'q qiladi;
       o'sha papkadan bizga hech narsa bormaydi.</li>
-  <li class="uz"><strong>Yuklab olingan media</strong> — o'zingiz saqlagan fayllar.</li>
+  <li class="uz"><strong>Yuklab olingan media</strong> — o'zingiz saqlagan fayllar, hamda — agar yoqsangiz —
+      bir martalik media saqlash funksiyasining nusxalari (Sozlamalar): u sizga kelgan bir marta
+      ko'rinadigan foto, video va ovozli xabarlarni ham ushlab qoladi. Ushbu nusxalar telefoningizning
+      <em>ochiq</em> papkalariga yoziladi (<code>Pictures/Navogram</code>, <code>Movies/Navogram</code>,
+      <code>Music/Navogram</code>, <code>Documents/Navogram</code>), shunda galereya, pleyer yoki fayl
+      menejeri ochishi mumkin — ya'ni telefondagi boshqa ilovalar ham ularni o'qiy oladi.
+      Funksiya standart holatda o'chiq, bizga undan hech narsa bormaydi, Sozlamalarda saqlangan
+      yozuvlarni qayta o'chiradigan qator bor.</li>
   <li class="uz"><strong>Profil holati</strong> — chat ro'yxatingizdagi kishilarning holatlari
       ilovaning telefon ichidagi maxfiy xotirasida saqlanadi (ko'pi bilan 1200 akkaunt, 7 kungacha),
       shunda ro'yxat tarmoqni kutib qolmaydi. Ilova ma'lumotlarini tozalash shu keshni ham o'chiradi.</li>
@@ -325,11 +349,12 @@ Buni o'sha kutubxonalar emas, ilovaning o'zi qiladi. Bu o'zgarsa, avval shu sahi
 Google Play'dagi "Ma'lumotlar xavfsizligi" deklaratsiyasi yangilanadi.</p>
 
 <h2 class="uz">7. Navogram Premium obunasi va to'lovlar</h2>
-<p class="uz">Navogram bepul. <strong>Navogram Premium</strong> — ixtiyoriy oylik obuna bo'lib, ilovaning uch
-funksiyasini ochadi: Video bo'limida to'liq ijro, ismingiz oldida ko'rinadigan o'z holatingiz va begona
-kishilarning xabarlaridan himoya.</p>
+<p class="uz">Navogram bepul. <strong>Navogram Premium</strong> — ixtiyoriy oylik obuna bo'lib, ilovaning besh
+funksiyasini ochadi: Video bo'limida to'liq ijro, qulflangan ekranda ham davom etadigan ijro, ismingiz oldida
+ko'rinadigan o'z holatingiz, begona kishilarning xabarlaridan himoya va dumaloq videoga yoniladigan imo-ishora
+effektlari.</p>
 <ul>
-  <li class="uz"><strong>Narx:</strong> oyiga 5 000 so'm. To'lov paytida Google Play qaysi narxni ko'rsatsa, o'sha amal qiladi.</li>
+  <li class="uz"><strong>Narx:</strong> oyiga 15 000 so'm. To'lov paytida Google Play qaysi narxni ko'rsatsa, o'sha amal qiladi.</li>
   <li class="uz"><strong>To'lov:</strong> xaridni tasdiqlaganingizda Google Play hisobingizdan yechiladi.</li>
   <li class="uz"><strong>Avto-yangilanish:</strong> bekor qilinmaguncha har oy yangilanadi; Google Play joriy davr
       tugashiga 24 soat qolganda undiradi.</li>
