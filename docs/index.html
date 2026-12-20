@@ -46,7 +46,9 @@ own phone number and your chats are delivered by Telegram's servers under
   <li><strong>Privacy folder and per-chat locks</strong>, hidden tabs, edit history of messages you changed,
       and a local crash journal that writes a trace to <code>nova_crash.txt</code> so problems can be
       reported instead of lost.</li>
-  <li>No ads, no analytics SDK, no account with us.</li>
+  <li>No advertising SDK, no analytics SDK, no account with us. The only promotion the app can show is one
+      banner we place ourselves from our own admin panel (Firestore <code>ad_banners</code>): it sits as the
+      first row of the chat list, opens <em>inside</em> the app, and is sent nothing about you.</li>
 </ul>
 
 <h2>Requirements</h2>
@@ -74,7 +76,9 @@ raqamingiz bilan amalga qiladi.</p>
   <li class="uz"><strong>Musiqa bo'limi</strong> — onlayn pler (ijro/pauza, oldinga-orqaga, aralashtirish,
       takrorlash, seek). Ro'yxatlar Deezer va YouTube'dan, audio esa shu xizmatlardan bevosita
       telefoningizga keladi; saqlagan qo'shiqlaringiz oflayn ham ishlaydi.</li>
-  <li class="uz"><strong>Reklama, tahlil (analytics) va bizdan hisob yo'q.</strong></li>
+  <li class="uz">Reklama va tahlil (analytics) SDK'i yo'q, bizdan hisob ham yo'q. Ilova ko'rsatadigan yagona
+      e'lon — o'z admin panelimizdan qo'yadigan bitta banner: u chatlar ro'yxatining birinchi qatori bo'lib
+      chiqadi, ilovaning ICHIDA ochiladi va siz haqingizda hech narsa yuborilmaydi.</li>
 </ul>
 
 <p class="uz">Talab: Android 7.0 (API 24) yoki undan yangi. Musiqa uchun internet kerak.</p>
