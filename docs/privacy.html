@@ -92,6 +92,18 @@ Traffic leaves your phone to the destinations below, each of them tied to a feat
       this app or YuzGram can see it, because both read the same document. Switching the feature off stops
       every status request; a status you already set stays until you clear it with <em>Clear status</em> or
       ask us at the address in section 1.</li>
+  <li><strong>Tunnel — the country check and the proxy it can switch on</strong> — unless you switch Tunnel
+      off, about once an hour the app sends one anonymous HTTP GET to a Cloudflare edge page
+      (<code>cdn-cgi/trace</code>, asked from <code>www.cloudflare.com</code>, from our own Worker hostname
+      and from <code>speed.cloudflare.com</code>) and reads the two-letter country code of the IP address
+      the request came from. Nothing about you is inside that request: no account number, no device
+      identifier, no cookie. Cloudflare necessarily sees the IP address — the check exists for that. Only
+      when the answer is <code>RU</code> does the app then read the MTProto proxy list from the public
+      Firestore document <code>settings/app</code> of project <code>kinotop-f0c3e</code> and run the
+      connection through it; a dead proxy is skipped by Telegram's own rotation, not by our code. If no
+      server answers, no decision is made: a working proxy is never switched off on a guess and an unknown
+      country never switches anything on. Switching Tunnel off in the chat-list menu stops every one of
+      these requests.</li>
 </ul>
 
 <h2>3. Your messages are handled by Telegram</h2>
@@ -160,15 +172,15 @@ status fields of one document, made by the app itself rather than by those libra
 page will be updated first and the Google Play "Data safety" declaration will be updated to match.</p>
 
 <h2>7. Navogram Premium subscription and payments</h2>
-<p>Navogram is free. <strong>Navogram Premium</strong> is an optional monthly subscription that unlocks five
-features of the app: full video playback in the Video tab, playback with the screen locked, a custom profile status
-shown before your name, protection from messages sent by strangers, and hand-gesture effects drawn into the round
-videos you record.</p>
+<p>Navogram is free. <strong>Navogram Premium</strong> is an optional subscription with two plans — 7 days or
+1 month — that unlocks four features of the app: full video playback in the Video tab, playback with the screen
+locked, a custom profile status shown before your name, and protection from messages sent by strangers.</p>
 <ul>
-  <li><strong>Price:</strong> 15,000 UZS per month. The price Google Play shows you at checkout is the one that applies.</li>
+  <li><strong>Price:</strong> 3,500 UZS for 7 days, or 15,000 UZS per month. The price Google Play shows you at
+      checkout is the one that applies.</li>
   <li><strong>Payment:</strong> charged to your Google Play account at confirmation of purchase.</li>
-  <li><strong>Auto-renewal:</strong> the subscription renews every month until you cancel it, and Google Play
-      charges it within 24 hours before the end of the current period.</li>
+  <li><strong>Auto-renewal:</strong> the subscription renews at the end of each period you chose (7 days or
+      1 month) until you cancel it, and Google Play charges it within 24 hours before the end of that period.</li>
   <li><strong>Cancelling:</strong> open the Google Play app → Subscriptions → Navogram Premium → Cancel. To avoid
       being charged for the next period, cancel at least 24 hours before the renewal date. Premium stays active
       until the end of the period you have already paid for.</li>
@@ -276,6 +288,18 @@ funksiyaga bog'liq:</p>
       o'sha hujjatni o'qiydi. Funksiyani o'chirsangiz holat bo'yicha birorta so'rov bormaydi; avval
       qo'yilgan yozuv esa <em>Holatni o'chirish</em> tugmasi bilan tozalanmaguncha yoki 1-bo'limdagi
       manzilga yozilmaguncha qoladi.</li>
+  <li class="uz"><strong>Tunel — mamlakat tekshiruvi va yoqa oladigan proksi</strong> — «Tunel» ni
+      o'chirmagan bo'lsangiz, ilova taxminan soatda bir marta Cloudflare edge sahifasiga
+      (<code>cdn-cgi/trace</code>: <code>www.cloudflare.com</code>, bizning Worker manzilimiz va
+      <code>speed.cloudflare.com</code>) bitta anonim so'rov yuboradi va so'rov kelgan IP manzilning ikki
+      harfli mamlakat kodini o'qiydi. So'rov ichida siz haqingizda hech narsa yo'q: hisob raqami, qurilma
+      identifikatori yoki cookie yuborilmaydi. Cloudflare IP manzilni albatta ko'radi — tekshiruv shu
+      ustiga qurilgan. Javob <code>RU</code> bo'lgandagina ilova <code>kinotop-f0c3e</code> loyihasidagi
+      ochiq <code>settings/app</code> Firestore hujjatidan MTProto proksi ro'yxatini o'qib, ulanishni o'sha
+      proksi orqali yuradi; ishlamaydigan proksini Telegram'ning o'z aylanmasi chetlab o'tadi. Hech bir
+      server javob bermasa — qaror ham bo'lmaydi: ishlayotgan proksi taxmin bilan o'chirilmaydi va
+      mamlakat noma'lum bo'lsa hech narsa yoqilmaydi. Chatlar ro'yxatining menyusi ichida «Tunel» ni
+      o'chirsangiz, bu so'rovlarning barchasi to'xtaydi.</li>
 </ul>
 
 <h2 class="uz">3. Xabarlaringizni Telegram ishlaydi</h2>
@@ -349,15 +373,15 @@ Buni o'sha kutubxonalar emas, ilovaning o'zi qiladi. Bu o'zgarsa, avval shu sahi
 Google Play'dagi "Ma'lumotlar xavfsizligi" deklaratsiyasi yangilanadi.</p>
 
 <h2 class="uz">7. Navogram Premium obunasi va to'lovlar</h2>
-<p class="uz">Navogram bepul. <strong>Navogram Premium</strong> — ixtiyoriy oylik obuna bo'lib, ilovaning besh
-funksiyasini ochadi: Video bo'limida to'liq ijro, qulflangan ekranda ham davom etadigan ijro, ismingiz oldida
-ko'rinadigan o'z holatingiz, begona kishilarning xabarlaridan himoya va dumaloq videoga yoniladigan imo-ishora
-effektlari.</p>
+<p class="uz">Navogram bepul. <strong>Navogram Premium</strong> — ixtiyoriy obuna bo'lib, ikkita rejaga ega:
+7 kunlik yoki oylik. U ilovaning to'rt funksiyasini ochadi: Video bo'limida to'liq ijro, qulflangan ekranda ham
+davom etadigan ijro, ismingiz oldida ko'rinadigan o'z holatingiz va begona kishilarning xabarlaridan himoya.</p>
 <ul>
-  <li class="uz"><strong>Narx:</strong> oyiga 15 000 so'm. To'lov paytida Google Play qaysi narxni ko'rsatsa, o'sha amal qiladi.</li>
+  <li class="uz"><strong>Narx:</strong> 7 kun uchun 3 500 so'm yoki oyiga 15 000 so'm. To'lov paytida Google Play
+      qaysi narxni ko'rsatsa, o'sha amal qiladi.</li>
   <li class="uz"><strong>To'lov:</strong> xaridni tasdiqlaganingizda Google Play hisobingizdan yechiladi.</li>
-  <li class="uz"><strong>Avto-yangilanish:</strong> bekor qilinmaguncha har oy yangilanadi; Google Play joriy davr
-      tugashiga 24 soat qolganda undiradi.</li>
+  <li class="uz"><strong>Avto-yangilanish:</strong> tanlagan davringiz (7 kun yoki 1 oy) tugaguncha bekor
+      qilinmaydi; Google Play joriy davr tugashiga 24 soat qolganda undiradi.</li>
   <li class="uz"><strong>Bekor qilish:</strong> Google Play ilovasi → Obunalar → Navogram Premium → Bekor qilish.
       Keyingi davr uchun undilmaslik uchun kamida 24 soat oldin bekor qiling. To'lab bo'lgan davringiz oxirigacha
       Premium ochiq qoladi.</li>
